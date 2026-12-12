@@ -1,0 +1,13 @@
+{
+  "roles": ["Software Engineer"],
+  "summary": "Vervang door een korte beschrijving van je ervaring, specialisme en interesses.",
+  "core_skills": ["Python", "SQL"],
+  "ai_skills": [],
+  "location": "België - remote of hybrid",
+  "salary_floor": 60000,
+  "exclude_keywords": ["intern", "stage"],
+  "searches": [
+    "Software Engineer remote Belgium",
+    "Python developer Belgium"
+  ]
+}

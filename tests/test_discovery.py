@@ -1,0 +1,97 @@
+import json
+from datetime import date, timedelta
+
+from agent.config import load_config
+from agent.discovery import (
+    build_queries,
+    extract_json_object,
+    filter_jobs,
+    normalize_jobs,
+    parse_posted_date,
+)
+from agent.profile import load_profile
+
+ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
+TODAY = date(2026, 12, 12)
+
+
+def load():
+    return load_config(ROOT / "config.json"), load_profile(ROOT / "profile.json")
+
+
+def sample_payload(url="https://indeed.com/job/1", posted="2026-12-10"):
+    return {
+        "jobs": [
+            {
+                "title": "Senior Python Engineer",
+                "company": "Acme",
+                "location": "Belgium",
+                "url": url,
+                "posted": posted,
+                "salary": "70k",
+                "summary": "We use Python and SQL daily.",
+            }
+        ]
+    }
+
+
+def test_queries_only_for_enabled_platforms(tmp_path):
+    config, profile = load()
+    data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data["platforms"][1]["enabled"] = False
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    queries = build_queries(load_config(path), profile, slot_id=0, today=TODAY)
+    assert queries
+    assert all("linkedin.com" not in query.text for query in queries)
+    assert {query.platform for query in queries} == {"Indeed", "Naukri", "Glassdoor"}
+
+
+def test_queries_rotate_by_slot():
+    config, profile = load()
+    first = build_queries(config, profile, slot_id=0, today=TODAY)
+    second = build_queries(config, profile, slot_id=1, today=TODAY)
+    assert first != second
+    assert len(first) == len(config.platforms) * config.settings.searches_per_run
+
+
+def test_extract_json_from_fenced_answer():
+    text = 'Hier is het antwoord:\n```json\n{"jobs": [{"title": "A"}]}\n```\nBedankt.'
+    assert extract_json_object(text)["jobs"][0]["title"] == "A"
+
+
+def test_normalize_jobs_and_dates():
+    jobs = normalize_jobs(sample_payload(), "Indeed", TODAY)
+    assert len(jobs) == 1
+    assert jobs[0].source == "Indeed"
+    assert jobs[0].posted_date == date(2026, 12, 10)
+    assert jobs[0].dedupe_key == "indeed.com/job/1"
+
+
+def test_relative_and_text_dates():
+    assert parse_posted_date("3 days ago", TODAY) == TODAY - timedelta(days=3)
+    assert parse_posted_date("gisteren", TODAY) == TODAY - timedelta(days=1)
+    assert parse_posted_date("Dec 4, 2026", TODAY) == date(2026, 12, 4)
+    assert parse_posted_date("geen datum", TODAY) is None
+
+
+def test_filter_drops_old_irrelevant_and_duplicates():
+    config, profile = load()
+    jobs = normalize_jobs(sample_payload(), "Indeed", TODAY)
+    old = normalize_jobs(sample_payload(url="https://indeed.com/job/old", posted="2026-11-01"), "Indeed", TODAY)
+    irrelevant = normalize_jobs(
+        sample_payload(url="https://indeed.com/job/irrelevant") | {},
+        "Indeed",
+        TODAY,
+    )
+    irrelevant[0].title = "Building Architect"
+    irrelevant[0].summary = "We are building architects and interior design."
+    undated = normalize_jobs(
+        sample_payload(url="https://indeed.com/job/undated", posted=""), "Indeed", TODAY
+    )
+    seen = {jobs[0].dedupe_key}
+    kept, stats = filter_jobs(jobs + old + irrelevant + undated, config, profile, seen, TODAY)
+    assert stats["old"] == 1
+    assert stats["no_skill"] == 1
+    assert stats["duplicate"] == 1
+    assert [job.dedupe_key for job in kept] == ["indeed.com/job/undated"]

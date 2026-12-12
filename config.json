@@ -1,0 +1,24 @@
+{
+  "settings": {
+    "score_threshold": 60,
+    "max_post_age_days": 10,
+    "keep_days": 10,
+    "searches_per_run": 2,
+    "require_skill_match": true,
+    "dashboard_min_score": 60,
+    "slots": [
+      { "id": 0, "label": "ochtend", "start_hour": 8, "end_hour": 11 },
+      { "id": 1, "label": "middag", "start_hour": 12, "end_hour": 15 },
+      { "id": 2, "label": "namiddag", "start_hour": 16, "end_hour": 19 },
+      { "id": 3, "label": "avond", "start_hour": 20, "end_hour": 23 }
+    ]
+  },
+  "platforms": [
+    { "name": "Indeed", "domain": "indeed.com", "enabled": true },
+    { "name": "LinkedIn", "domain": "linkedin.com/jobs", "enabled": true },
+    { "name": "Naukri", "domain": "naukri.com", "enabled": true },
+    { "name": "Glassdoor", "domain": "glassdoor.com", "enabled": true }
+  ],
+  "search_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+  "text_models": ["qwen/qwen3-32b", "llama-3.3-70b-versatile"]
+}
