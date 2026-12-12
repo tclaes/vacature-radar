@@ -35,9 +35,9 @@
 ## 6. Integratie en acceptatie
 
 - [x] 6.1 Voer een end-to-end dry-run uit met gemockte Groq-antwoorden en verifieer dat zoeken, scoren, deduplicatie en rapport in één run samenwerken.
-- [ ] 6.2 Draai de workflow eenmalig handmatig met een echte `GROQ_API_KEY` en verifieer dat het artifact de gescoorde vacatures bevat en de historie is bijgewerkt.
+- [x] 6.2 Draai de workflow eenmalig handmatig met een echte `GROQ_API_KEY` en verifieer dat het artifact de gescoorde vacatures bevat en de historie is bijgewerkt.
 - [x] 6.3 Verifieer na één dag (of door de klok te simuleren) dat alle vier tijdvakken zijn geregistreerd en dat een tweede trigger in hetzelfde tijdvak wordt overgeslagen.
-- [ ] 6.4 Controleer na de eerste geslaagde run dat de GitHub Pages-URL de nieuwste vacatures toont en dat de pagina geen profiel- of sleutelgegevens bevat.
+- [x] 6.4 Controleer na de eerste geslaagde run dat de GitHub Pages-URL de nieuwste vacatures toont en dat de pagina geen profiel- of sleutelgegevens bevat.
 
 ## Workflow follow-up
 
