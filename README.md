@@ -7,7 +7,7 @@ De agent zoekt via de webzoekfunctie van Groq. Hij logt niet in op jobplatformen
 ## Snel opzetten
 
 1. Fork of kopieer deze repository naar je eigen GitHub-account.
-2. Maak een gratis API-key aan op [console.groq.com](https://console.groq.com/settings/keys).
+2. Maak een gratis API-key aan op [console.groq.com](https://console.groq.com/keys).
 3. Ga in je repo naar **Settings → Secrets and variables → Actions → New repository secret**.
    - Name: `GROQ_API_KEY`
    - Value: je Groq-sleutel (`gsk_...`)

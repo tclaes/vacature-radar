@@ -20,5 +20,5 @@
     { "name": "Glassdoor", "domain": "glassdoor.com", "enabled": true }
   ],
   "search_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
-  "text_models": ["qwen/qwen3-32b", "llama-3.3-70b-versatile"]
+  "text_models": ["qwen/qwen3-32b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]
 }
