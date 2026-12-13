@@ -10,10 +10,11 @@ BASE = load_config(ROOT / "config.json")
 
 
 class Response:
-    def __init__(self, status_code=200, payload=None):
+    def __init__(self, status_code=200, payload=None, headers=None):
         self.status_code = status_code
         self.ok = 200 <= status_code < 300
         self._payload = payload or {}
+        self.headers = headers or {}
 
     def json(self):
         return self._payload
@@ -87,6 +88,99 @@ def test_all_exhausted_raises():
     client.available_models()
     with pytest.raises(AllModelsUnavailable):
         client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+
+
+def test_retry_after_header_is_used(monkeypatch):
+    waits = []
+    monkeypatch.setattr("agent.groq_client.time.sleep", lambda seconds: waits.append(seconds))
+    session = Session(
+        ["model-a"],
+        [
+            Response(429, {"error": {"message": "rate limit"}}, {"Retry-After": "2"}),
+            Response(200, {"choices": [{"message": {"content": "ok"}}]}),
+        ],
+    )
+    config = replace(BASE, search_models=("model-a",))
+    client = GroqClient("gsk_test", config, session)
+    client.available_models()
+    text, model = client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+    assert (text, model) == ("ok", "model-a")
+    assert waits == [2]
+    assert "model-a" not in client.exhausted
+
+
+def test_message_delay_is_used(monkeypatch):
+    waits = []
+    monkeypatch.setattr("agent.groq_client.time.sleep", lambda seconds: waits.append(seconds))
+    session = Session(
+        ["model-a"],
+        [
+            Response(429, {"error": {"message": "Please try again in 5s"}}),
+            Response(200, {"choices": [{"message": {"content": "ok"}}]}),
+        ],
+    )
+    config = replace(BASE, search_models=("model-a",))
+    client = GroqClient("gsk_test", config, session)
+    client.available_models()
+    client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+    assert waits == [5]
+
+
+def test_retry_wait_is_capped(monkeypatch):
+    waits = []
+    monkeypatch.setattr("agent.groq_client.time.sleep", lambda seconds: waits.append(seconds))
+    session = Session(
+        ["model-a"],
+        [
+            Response(429, {"error": {"message": "try again in 300s"}}),
+            Response(200, {"choices": [{"message": {"content": "ok"}}]}),
+        ],
+    )
+    config = replace(
+        BASE,
+        search_models=("model-a",),
+        settings=replace(BASE.settings, max_retry_wait_seconds=3),
+    )
+    client = GroqClient("gsk_test", config, session)
+    client.available_models()
+    client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+    assert waits == [3]
+
+
+def test_daily_limit_does_not_wait(monkeypatch):
+    waits = []
+    monkeypatch.setattr("agent.groq_client.time.sleep", lambda seconds: waits.append(seconds))
+    config = replace(BASE, search_models=("model-a", "model-b"))
+    session = Session(
+        ["model-a", "model-b"],
+        [
+            Response(429, {"error": {"message": "daily limit reached"}}, {"Retry-After": "10"}),
+            Response(200, {"choices": [{"message": {"content": "ok"}}]}),
+        ],
+    )
+    client = GroqClient("gsk_test", config, session)
+    client.available_models()
+    client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+    assert waits == []
+    assert "model-a" in client.exhausted
+    assert session.post_bodies[1]["model"] == "model-b"
+
+
+def test_exhausted_temporary_retries_fall_back(monkeypatch):
+    waits = []
+    monkeypatch.setattr("agent.groq_client.time.sleep", lambda seconds: waits.append(seconds))
+    config = replace(BASE, search_models=("model-a", "model-b"))
+    limited = Response(429, {"error": {"message": "rate limit"}}, {"Retry-After": "1"})
+    session = Session(
+        ["model-a", "model-b"],
+        [limited, limited, limited, Response(200, {"choices": [{"message": {"content": "ok"}}]})],
+    )
+    client = GroqClient("gsk_test", config, session)
+    client.available_models()
+    text, model = client.chat_with_fallback([{"role": "user", "content": "x"}], kind="search")
+    assert (text, model) == ("ok", "model-b")
+    assert waits == [1, 1]
+    assert "model-a" not in client.exhausted
 
 
 def test_web_search_request_contains_browser_tool():

@@ -33,6 +33,9 @@ class Settings:
     max_post_age_days: int
     keep_days: int
     searches_per_run: int
+    max_retries: int
+    max_retry_wait_seconds: int
+    delay_between_queries_seconds: int
     require_skill_match: bool
     dashboard_min_score: int
     slots: tuple[Slot, ...]
@@ -121,6 +124,9 @@ def load_config(path: str | Path = "config.json") -> Config:
         max_post_age_days=_integer(raw_settings, "max_post_age_days", settings_path, 1, 365),
         keep_days=_integer(raw_settings, "keep_days", settings_path, 1, 3650),
         searches_per_run=_integer(raw_settings, "searches_per_run", settings_path, 1, 50),
+        max_retries=_integer(raw_settings, "max_retries", settings_path, 0, 10),
+        max_retry_wait_seconds=_integer(raw_settings, "max_retry_wait_seconds", settings_path, 0, 300),
+        delay_between_queries_seconds=_integer(raw_settings, "delay_between_queries_seconds", settings_path, 0, 60),
         require_skill_match=_boolean(raw_settings, "require_skill_match", settings_path),
         dashboard_min_score=_integer(raw_settings, "dashboard_min_score", settings_path, 0, 100),
         slots=_parse_slots(_field(raw_settings, "slots", settings_path), settings_path),

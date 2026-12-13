@@ -30,6 +30,15 @@ def test_invalid_threshold_names_field(tmp_path):
         load_config(path)
 
 
+def test_negative_retry_setting_names_field(tmp_path):
+    data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data["settings"]["max_retries"] = -1
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ConfigError, match="max_retries"):
+        load_config(path)
+
+
 def test_disabled_platform_is_kept(tmp_path):
     data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     data["platforms"][0]["enabled"] = False

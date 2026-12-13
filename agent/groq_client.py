@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import re
+import time
 from typing import Any
 
 import requests
@@ -84,6 +86,28 @@ class GroqClient:
             usable.append(model)
         return usable
 
+    def _retry_delay(self, response: Any, message: str) -> int:
+        """Bepaalt de wachttijd bij een tijdelijke 429, begrensd tot de configuratie."""
+        cap = self.config.settings.max_retry_wait_seconds
+        if cap <= 0:
+            return 0
+        raw = ""
+        headers = getattr(response, "headers", None) or {}
+        if isinstance(headers, dict):
+            for key, value in headers.items():
+                if key.casefold() == "retry-after":
+                    raw = str(value)
+                    break
+        if not raw:
+            match = re.search(r"try again in (?:(\d+)m)?([\d.]+)s", message, re.IGNORECASE)
+            if match:
+                raw = str(int(match.group(1) or 0) * 60 + float(match.group(2)))
+        try:
+            seconds = int(float(raw))
+        except (TypeError, ValueError):
+            seconds = 2
+        return max(1, min(seconds, cap))
+
     def chat(self, model: str, messages: list[dict[str, str]], *, web_search: bool, max_tokens: int) -> str:
         body: dict[str, Any] = {"model": model, "messages": messages}
         if web_search:
@@ -98,25 +122,32 @@ class GroqClient:
         else:
             body["max_completion_tokens"] = max_tokens
 
-        response = self.session.post(
-            f"{API_BASE}/chat/completions",
-            headers=self._headers(),
-            json=body,
-            timeout=self.timeout,
-        )
-        if response.status_code == 429:
-            message = str(response.json().get("error", {}).get("message", ""))
-            if "daily" in message.casefold() or "per day" in message.casefold():
-                self.exhausted.add(model)
-                raise ModelExhausted(f"{model}: daglimiet bereikt")
-            raise GroqError(f"{model}: tijdelijke rate limit")
-        if not response.ok:
-            raise GroqError(f"{model}: HTTP {response.status_code}")
-        payload = response.json()
-        try:
-            return str(payload["choices"][0]["message"]["content"] or "")
-        except (KeyError, IndexError, TypeError) as exc:
-            raise GroqError(f"{model}: onverwacht antwoordformaat") from exc
+        for attempt in range(self.config.settings.max_retries + 1):
+            response = self.session.post(
+                f"{API_BASE}/chat/completions",
+                headers=self._headers(),
+                json=body,
+                timeout=self.timeout,
+            )
+            if response.status_code == 429:
+                message = str(response.json().get("error", {}).get("message", ""))
+                if "daily" in message.casefold() or "per day" in message.casefold():
+                    self.exhausted.add(model)
+                    raise ModelExhausted(f"{model}: daglimiet bereikt")
+                if attempt < self.config.settings.max_retries:
+                    delay = self._retry_delay(response, message)
+                    print(f"Waarschuwing: {model}: tijdelijke rate limit; wacht {delay}s")
+                    time.sleep(delay)
+                    continue
+                raise GroqError(f"{model}: tijdelijke rate limit na {attempt + 1} pogingen")
+            if not response.ok:
+                raise GroqError(f"{model}: HTTP {response.status_code}")
+            payload = response.json()
+            try:
+                return str(payload["choices"][0]["message"]["content"] or "")
+            except (KeyError, IndexError, TypeError) as exc:
+                raise GroqError(f"{model}: onverwacht antwoordformaat") from exc
+        raise GroqError(f"{model}: geen pogingen uitgevoerd")
 
     def chat_with_fallback(
         self,

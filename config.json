@@ -4,6 +4,9 @@
     "max_post_age_days": 10,
     "keep_days": 10,
     "searches_per_run": 2,
+    "max_retries": 2,
+    "max_retry_wait_seconds": 30,
+    "delay_between_queries_seconds": 2,
     "require_skill_match": true,
     "dashboard_min_score": 60,
     "slots": [

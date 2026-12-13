@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-12
+goal: Minder mislukte zoekopdrachten per run door tijdelijke 429-antwoorden
+  correct af te handelen.
