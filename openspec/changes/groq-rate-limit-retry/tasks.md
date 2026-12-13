@@ -20,7 +20,7 @@
 ## 4. Integratie en live verificatie
 
 - [x] 4.1 Draai de volledige testset en verifieer dat alle bestaande en nieuwe tests slagen.
-- [ ] 4.2 Trigger een handmatige run met `force=true` en verifieer dat het rapport, de historie en het dashboard zijn bijgewerkt en dat het aantal tijdelijke 429-waarschuwingen niet hoger is dan bij de eerste run.
+- [x] 4.2 Trigger een handmatige run met `force=true` en verifieer dat het rapport, de historie en het dashboard zijn bijgewerkt en dat het aantal tijdelijke 429-waarschuwingen niet hoger is dan bij de eerste run.
 
 ## Workflow follow-up
 
