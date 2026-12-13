@@ -88,7 +88,7 @@ def test_one_failing_query_does_not_abort_the_run(capsys):
     from agent.discovery import build_queries
     from agent.profile import load_profile
 
-    profile = load_profile(ROOT / "profile.json")
+    profile = load_profile(ROOT / "tests" / "fixtures" / "profile.json")
     queries = build_queries(CONFIG, profile, slot_id=0, today=datetime(2026, 12, 12).date())
     jobs, errors = collect_jobs(PartialFailureClient(), queries, CONFIG, datetime(2026, 12, 12).date())
     assert len(errors) == 2

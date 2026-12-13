@@ -1,13 +1,52 @@
 {
-  "roles": ["Software Engineer"],
-  "summary": "Vervang door een korte beschrijving van je ervaring, specialisme en interesses.",
-  "core_skills": ["Python", "SQL"],
-  "ai_skills": [],
-  "location": "België - remote of hybrid",
+  "roles": [
+    "Front End Developer",
+    "Frontend Engineer",
+    "Angular Developer",
+    "Front End Architect",
+    "Full Stack TypeScript Developer"
+  ],
+  "summary": "Front End specialist met 10+ jaar ervaring in schaalbare enterprise webapplicaties. Sterk in Angular, TypeScript, Svelte, CSS/SCSS, design systems en applicatiearchitectuur, met aandacht voor prestaties en WCAG-toegankelijkheid. Werkt in Agile/Scrum-teams en bouwt geautomatiseerde tests en herbruikbare componentbibliotheken.",
+  "core_skills": [
+    "Angular",
+    "TypeScript",
+    "JavaScript",
+    "Svelte",
+    "RxJS",
+    "HTML",
+    "CSS",
+    "SCSS",
+    "frontend",
+    "front-end",
+    "design systems",
+    "applicatiearchitectuur",
+    "WCAG",
+    "toegankelijkheid",
+    "REST API",
+    "geautomatiseerd testen",
+    "Git"
+  ],
+  "ai_skills": [
+    "Anthropic Claude API",
+    "AI-assisted development"
+  ],
+  "location": "Limburg / Hasselt, België - hybride of remote",
   "salary_floor": 60000,
-  "exclude_keywords": ["intern", "stage"],
+  "exclude_keywords": [
+    "stage",
+    "stagiair",
+    "junior",
+    "werkstudent",
+    "internship"
+  ],
   "searches": [
-    "Software Engineer remote Belgium",
-    "Python developer Belgium"
+    "Angular developer België",
+    "frontend developer Angular TypeScript Limburg",
+    "front end engineer remote België",
+    "Angular consultant Hasselt",
+    "Svelte developer remote België",
+    "frontend architect design systems België",
+    "TypeScript developer hybride België",
+    "software engineer frontend België"
   ]
 }

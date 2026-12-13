@@ -7,7 +7,7 @@ from agent.scoring import score_job
 
 ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 CONFIG = load_config(ROOT / "config.json")
-PROFILE = load_profile(ROOT / "profile.json")
+PROFILE = load_profile(ROOT / "tests" / "fixtures" / "profile.json")
 
 
 class FakeClient:

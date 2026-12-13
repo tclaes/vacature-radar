@@ -16,7 +16,7 @@ TODAY = date(2026, 12, 12)
 
 
 def load():
-    return load_config(ROOT / "config.json"), load_profile(ROOT / "profile.json")
+    return load_config(ROOT / "config.json"), load_profile(ROOT / "tests" / "fixtures" / "profile.json")
 
 
 def sample_payload(url="https://indeed.com/job/1", posted="2026-12-10"):

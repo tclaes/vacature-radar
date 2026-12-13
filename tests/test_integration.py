@@ -36,6 +36,7 @@ def test_end_to_end_with_mocked_groq(tmp_path, monkeypatch):
     result = main_module.main(
         [
             "--date", "2026-12-12",
+            "--profile", str(ROOT / "tests" / "fixtures" / "profile.json"),
             "--hour", "9",
             "--force",
             "--slot", "0",
