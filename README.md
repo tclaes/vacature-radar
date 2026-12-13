@@ -19,9 +19,14 @@ De sleutel staat alleen in de repository secret, nooit in een bestand. Controlee
 ## Instellen
 
 - `config.json`: platformen, tijdvakken, drempel, maximumleeftijd, zoek- en tekstmodellen.
+  - `max_retries`: aantal herpogingen op hetzelfde model bij een tijdelijke Groq-limiet (standaard 2).
+  - `max_retry_wait_seconds`: bovengrens voor de wachttijd bij zo'n herpoging (standaard 30).
+  - `delay_between_queries_seconds`: pauze tussen opeenvolgende zoekopdrachten (standaard 2; `0` schakelt de pauze uit).
 - `profile.json`: rollen, vaardigheden, locatie, salarisverwachting en zoektermen. De repo is publiek: zet hier geen e-mailadres, telefoonnummer of andere persoonsgegevens in.
 
 De standaardplatformen zijn Indeed, LinkedIn, Naukri en Glassdoor; de agent draait in vier tijdvakken per dag. De workflow controleert elk uur tussen 08:11 en 23:11 UTC welk tijdvak nog niet is verwerkt en haalt een gemist tijdvak in.
+
+Een tijdelijke `429` van Groq (geen daglimiet) wordt opgevangen: de agent wacht op basis van de `Retry-After`-header of de melding in het antwoord en probeert hetzelfde model opnieuw, binnen de grenzen hierboven. Bij een daglimiet schakelt hij meteen door naar het volgende model.
 
 ## Lokaal testen en draaien
 
@@ -41,6 +46,10 @@ De laatste stap schrijft `data/jobs.json` (historie), `reports/` (rapport per ti
 - **Actions-samenvatting:** open een run in het tabblad Actions; bovenaan staat het aantal nieuwe en relevante vacatures.
 - **Artifact:** download `vacature-rapport` onderaan de run voor het volledige rapport.
 - **Dashboard:** na de eerste succesvolle run staat de pagina op `https://tclaes.github.io/vacature-radar/`.
+
+## Een tijdvak opnieuw draaien
+
+De workflow draait elk uur, maar verwerkt elk tijdvak maar één keer. Wil je het huidige tijdvak opnieuw uitvoeren — bijvoorbeeld na het aanpassen van `profile.json` of om een verbetering te verifiëren — start dan **Actions → Vacature Radar → Run workflow** met **force** aangevinkt. Lokaal gebruik je daarvoor `python -m agent.main --force`.
 
 ## Status
 

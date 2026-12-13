@@ -95,3 +95,29 @@ def test_filter_drops_old_irrelevant_and_duplicates():
     assert stats["no_skill"] == 1
     assert stats["duplicate"] == 1
     assert [job.dedupe_key for job in kept] == ["indeed.com/job/undated"]
+
+
+def test_pause_between_queries(monkeypatch):
+    from dataclasses import replace
+
+    from agent.discovery import Query, collect_jobs
+
+    config, _profile = load()
+    waits = []
+    monkeypatch.setattr("agent.discovery.time.sleep", lambda seconds: waits.append(seconds))
+
+    class Client:
+        def chat_with_fallback(self, *args, **kwargs):
+            return '{"jobs":[]}', "fake-model"
+
+    queries = [Query("Indeed", f"q{index}") for index in range(4)]
+    collect_jobs(Client(), queries, config, TODAY)
+    assert waits == [config.settings.delay_between_queries_seconds] * 3
+
+    waits.clear()
+    no_pause = replace(
+        config,
+        settings=replace(config.settings, delay_between_queries_seconds=0),
+    )
+    collect_jobs(Client(), queries, no_pause, TODAY)
+    assert waits == []

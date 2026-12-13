@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
@@ -220,7 +221,9 @@ def collect_jobs(
     report_error = on_error or (lambda message: print(message))
     jobs: list[Job] = []
     errors: list[str] = []
-    for query in queries:
+    for index, query in enumerate(queries):
+        if index and config.settings.delay_between_queries_seconds > 0:
+            time.sleep(config.settings.delay_between_queries_seconds)
         try:
             jobs.extend(search_jobs(client, query, config, today))
         except Exception as exc:

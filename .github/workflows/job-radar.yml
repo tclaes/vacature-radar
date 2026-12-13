@@ -5,6 +5,11 @@ on:
     # Elk uur tussen 08:11 en 23:11 UTC; de agent kiest zelf het tijdvak.
     - cron: '11 8-23 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Verwerk het huidige tijdvak opnieuw, ook als het al gedraaid heeft'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -34,7 +39,13 @@ jobs:
       - name: Run agent
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -m agent.main
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          python -m agent.main "${args[@]}"
 
       - name: Upload report artifact
         uses: actions/upload-artifact@v4
