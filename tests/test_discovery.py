@@ -135,8 +135,8 @@ def test_search_prompt_asks_for_unique_vacancy_urls():
     assert "directe vacature-URL" in user
 
 
-def test_three_search_terms_per_platform():
+def test_search_terms_follow_config():
     config, profile = load()
     queries = build_queries(config, profile, slot_id=0, today=TODAY)
     enabled = sum(1 for platform in config.platforms if platform.enabled)
-    assert len(queries) == enabled * 3
+    assert len(queries) == enabled * config.settings.searches_per_run
