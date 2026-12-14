@@ -55,11 +55,13 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload dashboard artifact
+        if: ${{ hashFiles('site/index.html') != '' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: site/
 
       - name: Deploy dashboard to GitHub Pages
+        if: ${{ hashFiles('site/index.html') != '' }}
         id: deployment
         uses: actions/deploy-pages@v4
 
