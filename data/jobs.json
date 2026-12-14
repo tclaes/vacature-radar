@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-14T21:49:52",
+  "last_run": "2026-12-14T21:52:38",
   "slots": {
     "2026-12-12": [
       0
@@ -10,6 +10,7 @@
       3
     ],
     "2026-12-14": [
+      0,
       3
     ]
   },
@@ -73,6 +74,22 @@
         ".NET 8+",
         "C#",
         "SQL Server"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "be.linkedin.com/jobs/view/software-engineer-medical-imaging-fullstack-at-medpace-4351849823": {
+      "first_seen": "2026-12-14",
+      "title": "Software Engineer - Medical Imaging (Fullstack)",
+      "company": "Medpace",
+      "source": "LinkedIn",
+      "url": "https://be.linkedin.com/jobs/view/software-engineer-medical-imaging-fullstack-at-medpace-4351849823",
+      "score": 30,
+      "reason": "De kandidaat is een senior front‑end architect met sterke ervaring in Angular en TypeScript, maar de vacature vraagt specifiek om full‑stack vaardigheden, waaronder C# en cloud‑platformen (Azure/AWS).",
+      "missing_skills": [
+        "C#",
+        "Azure",
+        "AWS"
       ],
       "score_source": "model",
       "relevant": false
