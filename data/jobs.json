@@ -15,38 +15,6 @@
     ]
   },
   "seen": {
-    "emplois.be.indeed.com/viewjob": {
-      "first_seen": "2026-12-12",
-      "title": "Python Developer I Belgium",
-      "company": "Talan",
-      "source": "Indeed",
-      "url": "https://emplois.be.indeed.com/viewjob?from=serp&jk=97f43cda0fac0f55&vjs=3",
-      "score": 65,
-      "reason": "Basisvereisten (Python, SQL) zijn aanwezig, maar specifieke ervaring met Flask, API‑ontwerp, AWS, Docker en observability tools ontbreekt.",
-      "missing_skills": [
-        "Flask",
-        "API design",
-        "AWS",
-        "Docker",
-        "observability tools"
-      ],
-      "score_source": "model",
-      "relevant": true
-    },
-    "be.indeed.com/viewjob": {
-      "first_seen": "2026-12-12",
-      "title": "Python Developer - Brussels",
-      "company": "Growin",
-      "source": "Indeed",
-      "url": "https://be.indeed.com/viewjob?from=serp&jk=8a1d97e5c8d712da&vjs=3",
-      "score": 50,
-      "reason": "Trefwoordscore: 1/2 vaardigheden gevonden",
-      "missing_skills": [
-        "SQL"
-      ],
-      "score_source": "keyword-only",
-      "relevant": false
-    },
     "glassdoor.com/job-listing/senior-angular-front-end-developer-egov-select-jv_ic2302160_ko0,34_ke35,46.htm": {
       "first_seen": "2026-12-14",
       "title": "Senior Angular Front End Developer",

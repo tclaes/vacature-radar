@@ -7,3 +7,4 @@ profile.local.json
 .pytest_cache/
 reports/
 .DS_Store
+site/
