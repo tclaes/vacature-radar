@@ -1,12 +1,15 @@
 {
   "version": 1,
-  "last_run": "2026-12-13T23:15:31",
+  "last_run": "2026-12-14T21:49:52",
   "slots": {
     "2026-12-12": [
       0
     ],
     "2026-12-13": [
       0,
+      3
+    ],
+    "2026-12-14": [
       3
     ]
   },
@@ -41,6 +44,37 @@
         "SQL"
       ],
       "score_source": "keyword-only",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/senior-angular-front-end-developer-egov-select-jv_ic2302160_ko0,34_ke35,46.htm": {
+      "first_seen": "2026-12-14",
+      "title": "Senior Angular Front End Developer",
+      "company": "Egov Select",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/senior-angular-front-end-developer-egov-select-JV_IC2302160_KO0,34_KE35,46.htm?jl=1009974958386",
+      "score": 90,
+      "reason": "Kandidaat voldoet sterk aan de vereiste senior Angular ervaring en heeft aanvullende gevraagde vaardigheden, maar is niet specifiek benoemd op Docker en Git.",
+      "missing_skills": [
+        "Docker",
+        "Git"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "glassdoor.com/job-listing/-net-developer-cipal-schaubroeck-jv_ic2349936_ko0,14_ke15,32.htm": {
+      "first_seen": "2026-12-14",
+      "title": "Fullstack .Net/Angular Developer",
+      "company": "Woonpartners (Cipal Schaubroeck)",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/-net-developer-cipal-schaubroeck-JV_IC2349936_KO0,14_KE15,32.htm?jl=1010221997340",
+      "score": 30,
+      "reason": "Candidate heeft uitstekende Angular en frontend ervaring, maar mist cruciale .NET‑ en C# vaardigheden die voor deze full‑stack rol vereist zijn.",
+      "missing_skills": [
+        ".NET 8+",
+        "C#",
+        "SQL Server"
+      ],
+      "score_source": "model",
       "relevant": false
     }
   }
