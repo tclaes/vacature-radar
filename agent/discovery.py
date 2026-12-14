@@ -51,9 +51,14 @@ def build_search_messages(query: Query, max_age_days: int, today: date) -> list[
         '"salary":"","summary":"korte samenvatting met vaardigheden en ervaring"}]}. '
         f"Gebruik de datum van vandaag ({today.isoformat()}) om relatieve datums te berekenen. "
         f"Neem alleen publieke vacatures op die maximaal {max_age_days} dagen oud zijn. "
+        "Lever tussen 5 en 10 unieke vacatures aan, elk met een verschillende URL. "
+        "Vind je er minder, geef dan alles wat je wel vindt in plaats van een lege lijst. "
         "Verzin geen vacatures en sla geen resultaten over die aan de zoekopdracht voldoen."
     )
-    user = f"Zoek op het web naar vacatures voor: {query.text}"
+    user = (
+        f"Zoek op het web naar vacatures voor: {query.text}. "
+        "Geef elke gevonden vacature één keer terug, met de directe vacature-URL."
+    )
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": user},

@@ -121,3 +121,22 @@ def test_pause_between_queries(monkeypatch):
     )
     collect_jobs(Client(), queries, no_pause, TODAY)
     assert waits == []
+
+
+def test_search_prompt_asks_for_unique_vacancy_urls():
+    from agent.discovery import Query, build_search_messages
+
+    messages = build_search_messages(Query("Indeed", "site:indeed.com Angular developer"), 10, TODAY)
+    system = messages[0]["content"]
+    user = messages[1]["content"]
+    assert "5 en 10 unieke vacatures" in system
+    assert "verschillende URL" in system
+    assert "2026-12-12" in system
+    assert "directe vacature-URL" in user
+
+
+def test_three_search_terms_per_platform():
+    config, profile = load()
+    queries = build_queries(config, profile, slot_id=0, today=TODAY)
+    enabled = sum(1 for platform in config.platforms if platform.enabled)
+    assert len(queries) == enabled * 3
