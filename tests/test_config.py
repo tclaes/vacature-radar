@@ -10,7 +10,7 @@ ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 def test_load_valid_config():
     config = load_config(ROOT / "config.json")
     assert len(config.platforms) == 4
-    assert [p.name for p in config.platforms] == ["Indeed", "LinkedIn", "Naukri", "Glassdoor"]
+    assert [p.name for p in config.platforms] == ["Indeed", "LinkedIn", "VDAB", "Glassdoor"]
     assert len(config.settings.slots) == 4
     assert config.settings.score_threshold == 60
     assert config.search_models[0].startswith("openai/gpt-oss")

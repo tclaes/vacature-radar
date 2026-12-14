@@ -19,7 +19,7 @@
   "platforms": [
     { "name": "Indeed", "domain": "indeed.com", "enabled": true },
     { "name": "LinkedIn", "domain": "linkedin.com/jobs", "enabled": true },
-    { "name": "Naukri", "domain": "naukri.com", "enabled": true },
+    { "name": "VDAB", "domain": "vdab.be", "enabled": true },
     { "name": "Glassdoor", "domain": "glassdoor.com", "enabled": true }
   ],
   "search_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],

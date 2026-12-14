@@ -44,7 +44,7 @@ def test_queries_only_for_enabled_platforms(tmp_path):
     queries = build_queries(load_config(path), profile, slot_id=0, today=TODAY)
     assert queries
     assert all("linkedin.com" not in query.text for query in queries)
-    assert {query.platform for query in queries} == {"Indeed", "Naukri", "Glassdoor"}
+    assert {query.platform for query in queries} == {"Indeed", "VDAB", "Glassdoor"}
 
 
 def test_queries_rotate_by_slot():

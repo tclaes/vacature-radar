@@ -24,7 +24,7 @@ De sleutel staat alleen in de repository secret, nooit in een bestand. Controlee
   - `delay_between_queries_seconds`: pauze tussen opeenvolgende zoekopdrachten (standaard 2; `0` schakelt de pauze uit).
 - `profile.json`: rollen, vaardigheden, locatie, salarisverwachting en zoektermen. De repo is publiek: zet hier geen e-mailadres, telefoonnummer of andere persoonsgegevens in.
 
-De standaardplatformen zijn Indeed, LinkedIn, Naukri en Glassdoor; de agent draait in vier tijdvakken per dag. De workflow controleert elk uur tussen 08:11 en 23:11 UTC welk tijdvak nog niet is verwerkt en haalt een gemist tijdvak in.
+De standaardplatformen zijn Indeed, LinkedIn, VDAB en Glassdoor; de agent draait in vier tijdvakken per dag. De workflow controleert elk uur tussen 08:11 en 23:11 UTC welk tijdvak nog niet is verwerkt en haalt een gemist tijdvak in.
 
 Een tijdelijke `429` van Groq (geen daglimiet) wordt opgevangen: de agent wacht op basis van de `Retry-After`-header of de melding in het antwoord en probeert hetzelfde model opnieuw, binnen de grenzen hierboven. Bij een daglimiet schakelt hij meteen door naar het volgende model.
 
