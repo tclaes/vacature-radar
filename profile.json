@@ -4,27 +4,42 @@
     "Frontend Engineer",
     "Angular Developer",
     "Front End Architect",
-    "Full Stack TypeScript Developer"
+    "Front End Crafter",
+    "Full Stack TypeScript Developer",
+    "UI Developer"
   ],
-  "summary": "Front End specialist met 10+ jaar ervaring in schaalbare enterprise webapplicaties. Sterk in Angular, TypeScript, Svelte, CSS/SCSS, design systems en applicatiearchitectuur, met aandacht voor prestaties en WCAG-toegankelijkheid. Werkt in Agile/Scrum-teams en bouwt geautomatiseerde tests en herbruikbare componentbibliotheken.",
+  "summary": "Front End specialist met 10+ jaar ervaring in schaalbare enterprise webapplicaties voor de Benelux. Sterk in Angular, TypeScript, Svelte, CSS/SCSS, design systems en applicatiearchitectuur, met aandacht voor prestaties en WCAG-toegankelijkheid. Leidt frontendarchitectuur, moderniseert legacyplatformen en werkt in Agile/Scrum-teams met geautomatiseerde tests. Volgde opleidingen bij Frontend Masters en Google (Mobile Web Specialist) en bouwt apps met de Anthropic Claude API.",
   "core_skills": [
     "Angular",
+    "Svelte",
     "TypeScript",
     "JavaScript",
-    "Svelte",
     "RxJS",
     "HTML",
     "CSS",
     "SCSS",
     "frontend",
     "front-end",
-    "design systems",
+    "design system",
     "applicatiearchitectuur",
+    "component-architectuur",
     "WCAG",
     "toegankelijkheid",
+    "accessibility",
+    "responsive design",
+    "web performance",
+    "PWA",
+    "ServiceWorker",
+    "IndexedDB",
     "REST API",
+    "SQL",
+    "Drupal",
+    "Node",
+    "CI/CD",
     "geautomatiseerd testen",
-    "Git"
+    "Agile",
+    "Scrum",
+    "UI/UX"
   ],
   "ai_skills": [
     "Anthropic Claude API",
@@ -47,6 +62,8 @@
     "Svelte developer remote België",
     "frontend architect design systems België",
     "TypeScript developer hybride België",
-    "software engineer frontend België"
+    "software engineer frontend België",
+    "frontend developer Brussel Angular",
+    "Angular developer remote Europa"
   ]
 }
