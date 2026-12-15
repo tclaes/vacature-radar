@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-14T21:58:45",
+  "last_run": "2026-12-15T00:20:55",
   "slots": {
     "2026-12-12": [
       0
@@ -12,6 +12,9 @@
     "2026-12-14": [
       0,
       3
+    ],
+    "2026-12-15": [
+      0
     ]
   },
   "seen": {
@@ -60,6 +63,89 @@
         "AWS"
       ],
       "score_source": "model",
+      "relevant": false
+    },
+    "nl.indeed.com/viewjob": {
+      "first_seen": "2026-12-15",
+      "title": "Medior Frontend Developer",
+      "company": "Encore Digital Agency",
+      "source": "Indeed",
+      "url": "https://nl.indeed.com/viewjob?from=serp&jk=203208724d9412ba&vjs=3",
+      "score": 12,
+      "reason": "Trefwoordscore: 4/32 vaardigheden gevonden",
+      "missing_skills": [
+        "Svelte",
+        "JavaScript",
+        "RxJS",
+        "CSS",
+        "SCSS",
+        "front-end",
+        "design system",
+        "applicatiearchitectuur",
+        "component-architectuur",
+        "WCAG",
+        "toegankelijkheid",
+        "accessibility",
+        "responsive design",
+        "web performance",
+        "PWA",
+        "ServiceWorker",
+        "IndexedDB",
+        "REST API",
+        "SQL",
+        "Drupal",
+        "Node",
+        "CI/CD",
+        "geautomatiseerd testen",
+        "Agile",
+        "Scrum",
+        "UI/UX",
+        "Anthropic Claude API",
+        "AI-assisted development"
+      ],
+      "score_source": "keyword-only",
+      "relevant": false
+    },
+    "be.linkedin.com/jobs/view/full-stack-developer-angular-go-at-relyzit-4399215524": {
+      "first_seen": "2026-12-15",
+      "title": "Full Stack Developer (Angular / Go)",
+      "company": "RELYzIT",
+      "source": "LinkedIn",
+      "url": "https://be.linkedin.com/jobs/view/full-stack-developer-angular-go-at-relyzit-4399215524",
+      "score": 9,
+      "reason": "Trefwoordscore: 3/32 vaardigheden gevonden",
+      "missing_skills": [
+        "Svelte",
+        "JavaScript",
+        "RxJS",
+        "HTML",
+        "CSS",
+        "SCSS",
+        "frontend",
+        "front-end",
+        "design system",
+        "applicatiearchitectuur",
+        "component-architectuur",
+        "WCAG",
+        "toegankelijkheid",
+        "accessibility",
+        "responsive design",
+        "web performance",
+        "PWA",
+        "ServiceWorker",
+        "IndexedDB",
+        "REST API",
+        "Drupal",
+        "Node",
+        "CI/CD",
+        "geautomatiseerd testen",
+        "Agile",
+        "Scrum",
+        "UI/UX",
+        "Anthropic Claude API",
+        "AI-assisted development"
+      ],
+      "score_source": "keyword-only",
       "relevant": false
     }
   }
