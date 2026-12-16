@@ -115,6 +115,7 @@ def test_workflow_yaml_is_valid():
     assert any(step.get("uses", "").startswith("actions/deploy-pages") for step in steps)
     run_step = next(step for step in steps if "agent.main" in step.get("run", ""))
     assert run_step["env"]["GROQ_API_KEY"] == "${{ secrets.GROQ_API_KEY }}"
+    assert run_step["env"]["TAVILY_API_KEY"] == "${{ secrets.TAVILY_API_KEY }}"
     assert run_step["env"]["GEMINI_API_KEY"] == "${{ secrets.GEMINI_API_KEY }}"
 
 

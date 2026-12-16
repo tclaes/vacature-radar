@@ -7,3 +7,4 @@ def no_real_sleep(monkeypatch):
     monkeypatch.setattr("agent.discovery.time.sleep", lambda seconds: None)
     monkeypatch.setattr("agent.providers.groq.time.sleep", lambda seconds: None)
     monkeypatch.setattr("agent.providers.gemini.time.sleep", lambda seconds: None)
+    monkeypatch.setattr("agent.providers.tavily.time.sleep", lambda seconds: None)

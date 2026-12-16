@@ -7,7 +7,7 @@ from agent.providers import GeminiProvider, ModelExhausted, ProviderError
 
 ROOT = __import__("pathlib").Path(__file__).resolve().parents[1]
 BASE = load_config(ROOT / "config.json")
-GEMINI = BASE.providers[1]
+GEMINI = BASE.providers[2]
 
 
 class Response:

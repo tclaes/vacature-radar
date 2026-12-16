@@ -17,6 +17,7 @@ from .profile import Profile
 class Query:
     platform: str
     text: str
+    domain: str = ""
 
 
 def build_queries(
@@ -35,7 +36,7 @@ def build_queries(
     amount = min(config.settings.searches_per_run, len(searches))
     selected = [searches[(offset + index) % len(searches)] for index in range(amount)]
     return [
-        Query(platform.name, f"site:{platform.domain} {term}")
+        Query(platform.name, f"site:{platform.domain} {term}", platform.domain)
         for platform in config.platforms
         if platform.enabled
         for term in selected
@@ -209,9 +210,12 @@ def filter_jobs(
 
 
 def search_jobs(client, query: Query, config: Config, today: date) -> list[Job]:
-    """Vraagt het model om webzoekresultaten en normaliseert die."""
+    """Vraagt de zoekprovider om webzoekresultaten en normaliseert die."""
     messages = build_search_messages(query, config.settings.max_post_age_days, today)
-    text, _model = client.chat_with_fallback(messages, kind="search", web_search=True, max_tokens=3000)
+    domains = (query.domain,) if query.domain else ()
+    text, _model = client.search_with_fallback(
+        messages, query=query.text, domains=domains, max_tokens=3000
+    )
     return normalize_jobs(extract_json_object(text), query.platform, today)
 
 

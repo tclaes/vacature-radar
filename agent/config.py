@@ -9,6 +9,7 @@ from typing import Any
 
 PROVIDER_KEY_ENV = {
     "groq": "GROQ_API_KEY",
+    "tavily": "TAVILY_API_KEY",
     "gemini": "GEMINI_API_KEY",
 }
 
@@ -85,10 +86,13 @@ def _boolean(data: dict[str, Any], key: str, path: str) -> bool:
     return value
 
 
-def _string_list(data: dict[str, Any], key: str, path: str) -> tuple[str, ...]:
+def _string_list(
+    data: dict[str, Any], key: str, path: str, *, allow_empty: bool = False
+) -> tuple[str, ...]:
     value = _field(data, key, path)
-    if not isinstance(value, list) or not value:
-        raise ConfigError(f"{path}.{key} moet een niet-lege lijst zijn")
+    if not isinstance(value, list) or (not value and not allow_empty):
+        suffix = "een lijst" if allow_empty else "een niet-lege lijst"
+        raise ConfigError(f"{path}.{key} moet {suffix} zijn")
     if not all(isinstance(item, str) and item.strip() for item in value):
         raise ConfigError(f"{path}.{key} mag alleen niet-lege teksten bevatten")
     return tuple(value)
@@ -135,14 +139,26 @@ def _parse_providers(raw: Any, path: str) -> tuple[ProviderConfig, ...]:
         if name in seen:
             raise ConfigError(f"{provider_path}.name is dubbel: {name}")
         seen.add(name)
+        search_models = _string_list(item, "search_models", provider_path, allow_empty=True)
+        text_models = _string_list(item, "text_models", provider_path, allow_empty=True)
+        if not search_models and not text_models:
+            raise ConfigError(
+                f"{provider_path}: search_models en text_models mogen niet beide leeg zijn"
+            )
+        if name == "tavily" and text_models:
+            raise ConfigError(
+                f"{provider_path}: tavily ondersteunt alleen zoeken; text_models moet leeg zijn"
+            )
         providers.append(
             ProviderConfig(
                 name=name,
                 enabled=_boolean(item, "enabled", provider_path),
-                search_models=_string_list(item, "search_models", provider_path),
-                text_models=_string_list(item, "text_models", provider_path),
+                search_models=search_models,
+                text_models=text_models,
             )
         )
+    if not any(provider.search_models for provider in providers):
+        raise ConfigError(f"{path}: ten minste één provider moet search_models hebben")
     return tuple(providers)
 
 

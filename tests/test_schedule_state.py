@@ -73,9 +73,8 @@ def test_state_roundtrip_and_pruning(tmp_path):
 
 
 class PartialFailureClient:
-    def chat_with_fallback(self, messages, kind, web_search=False, max_tokens=3000):
-        text = messages[-1]["content"]
-        if "indeed.com" in text:
+    def search_with_fallback(self, messages, query, domains=(), max_tokens=3000):
+        if "indeed.com" in query:
             raise RuntimeError("testfout")
         return (
             '{"jobs":[{"title":"Python Engineer","url":"https://linkedin.com/jobs/2",'
