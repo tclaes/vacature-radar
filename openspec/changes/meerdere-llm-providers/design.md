@@ -52,8 +52,8 @@ Alternatief was om in elke aanroeper een lijst clients af te lopen; dat duplicee
   {
     "name": "gemini",
     "enabled": true,
-    "search_models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
-    "text_models": ["gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    "search_models": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+    "text_models": ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
   }
 ]
 ```
@@ -72,7 +72,7 @@ Alternatief was om in elke aanroeper een lijst clients af te lopen; dat duplicee
 - **Webzoeken:** bij `web_search=True` de tool `{"google_search": {}}` meesturen; bij scoring geen tools. De prompt vraagt al om een JSON-object, dus `extract_json_object` in de aanroepers blijft werken. Tekst wordt verzameld uit alle tekst-parts van het eerste kandidaatantwoord.
 - **Foutclassificatie:** een 429 met `RESOURCE_EXHAUSTED` wordt gecontroleerd op dagquotum (bijvoorbeeld een `QuotaFailure`-detail met `PerDay` in de `quotaId` of een daglimietmelding). Zo ja: `ModelExhausted` zonder wachttijd. Zo nee: tijdelijke limiet, wachttijd uit `RetryInfo.retryDelay` (bijvoorbeeld `"5s"`) of `Retry-After`, begrensd door `max_retry_wait_seconds`, en herpogingen tot `max_retries`. Andere niet-2xx-statussen worden `ProviderError` met alleen statuscode en modelnaam.
 
-De gekozen modelnamen (`gemini-2.5-flash` en `gemini-2.5-flash-lite`) zijn de actuele gratis-tier-modellen; de modellenlijstcheck vangt toekomstige uitfasering op en de lijst kan zonder codewijziging in `config.json` worden aangepast.
+De gekozen modelnamen (`gemini-3.5-flash-lite` en `gemini-3.8-flash`) zijn de actuele modellen die voor nieuwe API-sleutels beschikbaar zijn; de modellenlijstcheck vangt toekomstige uitfasering op en de lijst kan zonder codewijziging in `config.json` worden aangepast. Let op: de gratis Gemini-tier ondersteunt `google_search`-grounding niet via de API voor Gemini 3 en nieuwer (alleen in Google AI Studio); Gemini 2.5-modellen zijn niet meer beschikbaar voor nieuwe accounts. In de gratis tier werkt Gemini daardoor alleen als scoring-fallback; voor zoekfallback is een project met facturering nodig.
 
 ### 4. Opstarten en ontbrekende sleutels
 
@@ -88,7 +88,7 @@ De gekozen modelnamen (`gemini-2.5-flash` en `gemini-2.5-flash-lite`) zijn de ac
 
 ## Risks / Trade-offs
 
-- **Gemini-quotum en regio's:** de gratis tier heeft eigen dag- en minutelimieten en is niet in elk land beschikbaar; de foutclassificatie en fallback vangen dit op, maar beide providers kunnen op een drukke dag tegelijk uitgeput raken. Dan blijft de bestaande trefwoord-fallback over.
+- **Gemini-quotum en regio's:** de gratis tier heeft eigen dag- en minutelimieten en ondersteunt geen `google_search`-grounding via de API; de foutclassificatie en fallback vangen dit op, maar beide providers kunnen op een drukke dag tegelijk uitgeput raken. Dan blijft de bestaande trefwoord-fallback over.
 - **Kwaliteit van grounding-URL's:** Gemini's `google_search`-grounding kan bronlinks als redirect-URL's of met citaten teruggeven, waardoor de gevraagde directe vacature-URL niet altijd eenvoudig te extraheren is. De eerste live run moet hierop gecontroleerd worden; de bestaande prompt vraagt expliciet om directe URL's en `normalize_job` accepteert elke URL.
 - **Uitgefaseerde modelnamen:** modelnamen veranderen regelmatig. De modellenlijstcheck voorkomt stille fouten, maar vereist wel onderhoud van `config.json`.
 - **Breaking configuratiewijziging:** oude configuraties met top-level `search_models`/`text_models` werken niet meer. Dit wordt in dezelfde PR bijgewerkt in `config.json`, tests en README; er is geen achterwaartse compatibiliteit nodig omdat de enige configuratie in deze repo staat.

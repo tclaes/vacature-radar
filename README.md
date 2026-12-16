@@ -2,7 +2,7 @@
 
 GitHub Action die meerdere keren per dag vacatures zoekt op configureerbare webplatformen en die scoort tegen een profiel. Resultaten verschijnen in de Actions-samenvatting, als artifact en op een statisch dashboard via GitHub Pages.
 
-De agent zoekt via de webzoekfunctie van Groq (`browser_search`) en valt bij uitputting automatisch terug op Google Gemini (`google_search`-grounding). Hij logt niet in op jobplatformen en scrapet geen vacaturepagina's. Er wordt niet automatisch gesolliciteerd.
+De agent zoekt via de webzoekfunctie van Groq (`browser_search`) en valt bij uitputting automatisch terug op Google Gemini (`google_search`-grounding). Let op: Google Search-grounding via de Gemini API is voor Gemini 3-modellen niet beschikbaar in de gratis tier; zonder facturering op het Google-project kan Gemini wel vacatures scoren, maar niet zoeken. Hij logt niet in op jobplatformen en scrapet geen vacaturepagina's. Er wordt niet automatisch gesolliciteerd.
 
 ## Snel opzetten
 
@@ -11,7 +11,7 @@ De agent zoekt via de webzoekfunctie van Groq (`browser_search`) en valt bij uit
 3. Ga in je repo naar **Settings → Secrets and variables → Actions → New repository secret**.
    - Name: `GROQ_API_KEY`
    - Value: je Groq-sleutel (`gsk_...`)
-   - Herhaal dit voor `GEMINI_API_KEY` met je Gemini-sleutel (`AIza...`). Eén van beide volstaat; met beide sleutels schakelt de agent automatisch over bij uitputting.
+   - Herhaal dit voor `GEMINI_API_KEY` met je Gemini-sleutel (`AIza...`). Eén van beide volstaat; met beide sleutels schakelt de agent bij uitputting over op Gemini. Voor zoekopdrachten via Gemini is facturering op het Google-project nodig, omdat Google Search-grounding niet in de gratis tier zit.
 4. Ga naar **Settings → Pages** en kies bij **Source** voor **GitHub Actions**.
 5. Open **Actions → Vacature Radar → Run workflow** voor een eerste handmatige run.
 
