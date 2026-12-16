@@ -2,31 +2,33 @@
 
 GitHub Action die meerdere keren per dag vacatures zoekt op configureerbare webplatformen en die scoort tegen een profiel. Resultaten verschijnen in de Actions-samenvatting, als artifact en op een statisch dashboard via GitHub Pages.
 
-De agent zoekt via de webzoekfunctie van Groq. Hij logt niet in op jobplatformen en scrapet geen vacaturepagina's. Er wordt niet automatisch gesolliciteerd.
+De agent zoekt via de webzoekfunctie van Groq (`browser_search`) en valt bij uitputting automatisch terug op Google Gemini (`google_search`-grounding). Hij logt niet in op jobplatformen en scrapet geen vacaturepagina's. Er wordt niet automatisch gesolliciteerd.
 
 ## Snel opzetten
 
 1. Fork of kopieer deze repository naar je eigen GitHub-account.
-2. Maak een gratis API-key aan op [console.groq.com](https://console.groq.com/keys).
+2. Maak een gratis API-key aan op [console.groq.com](https://console.groq.com/keys) en optioneel een tweede op [aistudio.google.com](https://aistudio.google.com/apikey).
 3. Ga in je repo naar **Settings → Secrets and variables → Actions → New repository secret**.
    - Name: `GROQ_API_KEY`
    - Value: je Groq-sleutel (`gsk_...`)
+   - Herhaal dit voor `GEMINI_API_KEY` met je Gemini-sleutel (`AIza...`). Eén van beide volstaat; met beide sleutels schakelt de agent automatisch over bij uitputting.
 4. Ga naar **Settings → Pages** en kies bij **Source** voor **GitHub Actions**.
 5. Open **Actions → Vacature Radar → Run workflow** voor een eerste handmatige run.
 
-De sleutel staat alleen in de repository secret, nooit in een bestand. Controleer na de eerste run het artifact en de gepubliceerde Pagina.
+De sleutels staan alleen in de repository secrets, nooit in een bestand. Controleer na de eerste run het artifact en de gepubliceerde Pagina.
 
 ## Instellen
 
-- `config.json`: platformen, tijdvakken, drempel, maximumleeftijd, zoek- en tekstmodellen.
-  - `max_retries`: aantal herpogingen op hetzelfde model bij een tijdelijke Groq-limiet (standaard 2).
+- `config.json`: platformen, tijdvakken, drempel, maximumleeftijd en de geordende lijst `providers`.
+  - `providers`: lijst met per provider een `name` (`groq` of `gemini`), `enabled`, `search_models` en `text_models`. De volgorde bepaalt de fallbackprioriteit. Ontbreekt de bijbehorende API-sleutel, dan wordt alleen die provider overgeslagen.
+  - `max_retries`: aantal herpogingen op hetzelfde model bij een tijdelijke limiet (standaard 2).
   - `max_retry_wait_seconds`: bovengrens voor de wachttijd bij zo'n herpoging (standaard 30).
   - `delay_between_queries_seconds`: pauze tussen opeenvolgende zoekopdrachten (standaard 2; `0` schakelt de pauze uit).
 - `profile.json`: rollen, vaardigheden, locatie, salarisverwachting en zoektermen. De repo is publiek: zet hier geen e-mailadres, telefoonnummer of andere persoonsgegevens in.
 
 De standaardplatformen zijn Indeed, LinkedIn, VDAB en Glassdoor; de agent draait in vier tijdvakken per dag. De workflow controleert elk uur tussen 08:11 en 23:11 UTC welk tijdvak nog niet is verwerkt en haalt een gemist tijdvak in.
 
-Een tijdelijke `429` van Groq (geen daglimiet) wordt opgevangen: de agent wacht op basis van de `Retry-After`-header of de melding in het antwoord en probeert hetzelfde model opnieuw, binnen de grenzen hierboven. Bij een daglimiet schakelt hij meteen door naar het volgende model.
+Een tijdelijke `429` van Groq of Gemini (geen daglimiet) wordt opgevangen: de agent wacht op basis van de `Retry-After`-header, `RetryInfo`-vertraging of de melding in het antwoord en probeert hetzelfde model opnieuw, binnen de grenzen hierboven. Bij een daglimiet schakelt hij meteen door naar het volgende model en daarna naar de volgende provider.
 
 ## Lokaal testen en draaien
 
@@ -36,7 +38,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 pytest -q
 python -m agent.main --dry-run --date 2026-12-12 --slot 0
-GROQ_API_KEY=gsk_... python -m agent.main --force --slot 0
+GROQ_API_KEY=gsk_... GEMINI_API_KEY=AIza... python -m agent.main --force --slot 0
 ```
 
 De laatste stap schrijft `data/jobs.json` (historie), `reports/` (rapport per tijdvak) en `site/` (dashboard). Met `--date` en `--hour` kun je een run simuleren; `--dry-run` toont alleen de zoekopdrachten en heeft geen API-key nodig.

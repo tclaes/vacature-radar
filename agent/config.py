@@ -7,9 +7,26 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+PROVIDER_KEY_ENV = {
+    "groq": "GROQ_API_KEY",
+    "gemini": "GEMINI_API_KEY",
+}
+
 
 class ConfigError(ValueError):
     """Ongeldige of ontbrekende configuratie."""
+
+
+@dataclass(frozen=True)
+class ProviderConfig:
+    name: str
+    enabled: bool
+    search_models: tuple[str, ...]
+    text_models: tuple[str, ...]
+
+    @property
+    def key_env(self) -> str:
+        return PROVIDER_KEY_ENV[self.name]
 
 
 @dataclass(frozen=True)
@@ -45,8 +62,7 @@ class Settings:
 class Config:
     settings: Settings
     platforms: tuple[Platform, ...]
-    search_models: tuple[str, ...]
-    text_models: tuple[str, ...]
+    providers: tuple[ProviderConfig, ...]
 
 
 def _field(data: dict[str, Any], key: str, path: str) -> Any:
@@ -102,6 +118,34 @@ def _parse_slots(raw: Any, path: str) -> tuple[Slot, ...]:
     return tuple(slots)
 
 
+def _parse_providers(raw: Any, path: str) -> tuple[ProviderConfig, ...]:
+    if not isinstance(raw, list) or not raw:
+        raise ConfigError(f"{path}: providers moet een niet-lege lijst zijn")
+    providers: list[ProviderConfig] = []
+    seen: set[str] = set()
+    for index, item in enumerate(raw):
+        provider_path = f"{path}: providers[{index}]"
+        if not isinstance(item, dict):
+            raise ConfigError(f"{provider_path} moet een object zijn")
+        name = _field(item, "name", provider_path)
+        if not isinstance(name, str) or name not in PROVIDER_KEY_ENV:
+            raise ConfigError(
+                f"{provider_path}.name moet een van {', '.join(sorted(PROVIDER_KEY_ENV))} zijn"
+            )
+        if name in seen:
+            raise ConfigError(f"{provider_path}.name is dubbel: {name}")
+        seen.add(name)
+        providers.append(
+            ProviderConfig(
+                name=name,
+                enabled=_boolean(item, "enabled", provider_path),
+                search_models=_string_list(item, "search_models", provider_path),
+                text_models=_string_list(item, "text_models", provider_path),
+            )
+        )
+    return tuple(providers)
+
+
 def load_config(path: str | Path = "config.json") -> Config:
     """Leest config.json en faalt met een duidelijke boodschap bij fouten."""
     config_path = Path(path)
@@ -148,9 +192,10 @@ def load_config(path: str | Path = "config.json") -> Config:
             raise ConfigError(f"{platform_path}.domain moet een niet-lege tekst zijn")
         platforms.append(Platform(name, domain, _boolean(item, "enabled", platform_path)))
 
+    providers = _parse_providers(_field(data, "providers", str(config_path)), str(config_path))
+
     return Config(
         settings=settings,
         platforms=tuple(platforms),
-        search_models=_string_list(data, "search_models", str(config_path)),
-        text_models=_string_list(data, "text_models", str(config_path)),
+        providers=providers,
     )

@@ -40,13 +40,36 @@ def test_report_with_results_contains_job_and_reason():
     assert "indeed.com/job/1" in report
 
 
-def test_sanitize_removes_email_and_secret():
-    text = "Mail tom@example.com met gsk_geheim123"
-    assert "tom@example.com" not in sanitize(text, "gsk_geheim123")
-    assert "gsk_geheim123" not in sanitize(text, "gsk_geheim123")
+def test_sanitize_removes_email_and_secrets():
+    text = "Mail tom@example.com met gsk_geheim123 en AIza_geheim456"
+    cleaned = sanitize(text, ["gsk_geheim123", "AIza_geheim456", ""])
+    assert "tom@example.com" not in cleaned
+    assert "gsk_geheim123" not in cleaned
+    assert "AIza_geheim456" not in cleaned
+    assert sanitize("geheim", None) == "geheim"
+    assert sanitize("geheim", []) == "geheim"
+
+
+def test_report_sanitizes_all_provider_secrets():
+    job = sample_job()
+    job.reason = "Reden met gsk_geheim123 en AIza_geheim456"
+    job.title = "Engineer gsk_geheim123"
+    errors = ["Fout met gsk_geheim123 en AIza_geheim456"]
+    report = build_report(
+        [job],
+        {"found": 1, "old": 0, "no_skill": 0, "excluded": 0, "duplicate": 0, "kept": 1},
+        "2026-12-12",
+        type("Slot", (), {"id": 0, "label": "ochtend"})(),
+        errors,
+        60,
+        secrets=["gsk_geheim123", "AIza_geheim456", ""],
+    )
+    assert "gsk_geheim123" not in report
+    assert "AIza_geheim456" not in report
 
 
 def test_dashboard_hides_personal_data_and_low_scores(tmp_path):
+    secrets = ["gsk_geheim123", "AIza_geheim456", ""]
     entries = {
         "https://indeed.com/job/1": {
             "title": "Python Engineer",
@@ -54,7 +77,7 @@ def test_dashboard_hides_personal_data_and_low_scores(tmp_path):
             "source": "Indeed",
             "url": "https://indeed.com/job/1",
             "score": 80,
-            "reason": "Mail tom@example.com met gsk_geheim123",
+            "reason": "Mail tom@example.com met gsk_geheim123 en AIza_geheim456",
             "missing_skills": [],
             "first_seen": "2026-12-12",
         },
@@ -69,14 +92,15 @@ def test_dashboard_hides_personal_data_and_low_scores(tmp_path):
             "first_seen": "2026-12-12",
         },
     }
-    visible = public_jobs(entries, min_score=60, secret="gsk_geheim123")
+    visible = public_jobs(entries, min_score=60, secret=secrets)
     assert len(visible) == 1
-    path = write_dashboard(entries, 60, "2026-12-12T12:00:00", tmp_path, secret="gsk_geheim123")
+    path = write_dashboard(entries, 60, "2026-12-12T12:00:00", tmp_path, secret=secrets)
     html = path.read_text(encoding="utf-8")
     public_json = (tmp_path / "jobs.json").read_text(encoding="utf-8")
     for text in (html, public_json):
         assert "tom@example.com" not in text
         assert "gsk_geheim123" not in text
+        assert "AIza_geheim456" not in text
         assert "Junior Engineer" not in text
 
 
@@ -89,6 +113,9 @@ def test_workflow_yaml_is_valid():
     assert triggers["schedule"][0]["cron"] == "11 8-23 * * *"
     steps = data["jobs"]["scan"]["steps"]
     assert any(step.get("uses", "").startswith("actions/deploy-pages") for step in steps)
+    run_step = next(step for step in steps if "agent.main" in step.get("run", ""))
+    assert run_step["env"]["GROQ_API_KEY"] == "${{ secrets.GROQ_API_KEY }}"
+    assert run_step["env"]["GEMINI_API_KEY"] == "${{ secrets.GEMINI_API_KEY }}"
 
 
 def test_write_report_creates_file(tmp_path):
