@@ -7,11 +7,12 @@ import os
 import sys
 from datetime import date, datetime, time
 
-from .config import ConfigError, load_config
+from .client import FallbackClient
+from .config import PROVIDER_KEY_ENV, ConfigError, load_config
 from .dashboard import write_dashboard
 from .discovery import build_queries, collect_jobs, filter_jobs
-from .groq_client import GroqClient, GroqError
 from .profile import ProfileError, load_profile
+from .providers.base import ProviderError
 from .report import build_report, write_report, write_summary
 from .schedule import select_slot
 from .scoring import score_job
@@ -19,7 +20,7 @@ from .state import State
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Zoek en score vacatures met Groq.")
+    parser = argparse.ArgumentParser(description="Zoek en score vacatures met LLM-providers.")
     parser.add_argument("--config", default="config.json")
     parser.add_argument("--profile", default="profile.json")
     parser.add_argument("--state", default="data/jobs.json")
@@ -51,7 +52,8 @@ def run(args: argparse.Namespace) -> int:
         print(selection.reason)
         return 0
 
-    client = GroqClient.from_environment(config)
+    secrets = [os.environ.get(var, "") for var in PROVIDER_KEY_ENV.values()]
+    client = FallbackClient.from_environment(config)
     client.available_models()
     raw_jobs, errors = collect_jobs(client, queries, config, today)
     kept, stats = filter_jobs(raw_jobs, config, profile, state.seen_keys, today)
@@ -65,7 +67,15 @@ def run(args: argparse.Namespace) -> int:
     state.last_run = datetime.now().isoformat(timespec="seconds")
     state.save()
 
-    report = build_report(kept, stats, day, selection.slot, errors, config.settings.score_threshold)
+    report = build_report(
+        kept,
+        stats,
+        day,
+        selection.slot,
+        errors,
+        config.settings.score_threshold,
+        secrets=secrets,
+    )
     path = write_report(report, day, selection.slot.id, args.reports_dir)
     write_summary(report)
     write_dashboard(
@@ -73,7 +83,7 @@ def run(args: argparse.Namespace) -> int:
         config.settings.dashboard_min_score,
         state.last_run,
         args.site_dir,
-        secret=os.environ.get("GROQ_API_KEY", ""),
+        secret=secrets,
     )
     relevant = sum(1 for job in kept if job.relevant)
     print(f"{selection.reason}: {stats['found']} resultaten, {len(kept)} nieuw, {relevant} relevant")
@@ -85,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return run(args)
-    except (ConfigError, ProfileError, GroqError) as exc:
+    except (ConfigError, ProfileError, ProviderError) as exc:
         print(f"Fout: {exc}", file=sys.stderr)
         return 1
 

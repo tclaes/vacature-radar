@@ -22,6 +22,18 @@
     { "name": "VDAB", "domain": "vdab.be", "enabled": true },
     { "name": "Glassdoor", "domain": "glassdoor.com", "enabled": true }
   ],
-  "search_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
-  "text_models": ["qwen/qwen3-32b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]
+  "providers": [
+    {
+      "name": "groq",
+      "enabled": true,
+      "search_models": ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+      "text_models": ["qwen/qwen3-32b", "openai/gpt-oss-20b", "openai/gpt-oss-120b"]
+    },
+    {
+      "name": "gemini",
+      "enabled": true,
+      "search_models": ["gemini-3.5-flash-lite", "gemini-3.8-flash"],
+      "text_models": ["gemini-3.5-flash-lite", "gemini-3.8-flash"]
+    }
+  ]
 }

@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from string import Template
-from typing import Any
+from typing import Any, Iterable
 
 from .report import sanitize
 
@@ -48,7 +48,11 @@ PAGE = Template("""<!doctype html>
 """)
 
 
-def public_jobs(entries: dict[str, Any], min_score: int, secret: str | None = None) -> list[dict[str, Any]]:
+def public_jobs(
+    entries: dict[str, Any],
+    min_score: int,
+    secret: str | Iterable[str] | None = None,
+) -> list[dict[str, Any]]:
     jobs: list[dict[str, Any]] = []
     for entry in entries.values():
         if not isinstance(entry, dict):
@@ -106,7 +110,7 @@ def write_dashboard(
     min_score: int,
     generated: str,
     directory: str | Path = "site",
-    secret: str | None = None,
+    secret: str | Iterable[str] | None = None,
 ) -> Path:
     folder = Path(directory)
     folder.mkdir(parents=True, exist_ok=True)
