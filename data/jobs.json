@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-15T00:20:55",
+  "last_run": "2026-12-16T18:54:58",
   "slots": {
     "2026-12-12": [
       0
@@ -14,6 +14,9 @@
       3
     ],
     "2026-12-15": [
+      0
+    ],
+    "2026-12-16": [
       0
     ]
   },
@@ -147,6 +150,20 @@
       ],
       "score_source": "keyword-only",
       "relevant": false
+    },
+    "glassdoor.com/job-listing/jv": {
+      "first_seen": "2026-12-16",
+      "title": "Frontend Architect",
+      "company": "Trax",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/jv?jl=1010331214523",
+      "score": 90,
+      "reason": "Kandidaat voldoet grotendeels aan de eisen, met sterke focus op architectuur, performance en toegankelijkheid; enkel dat data‑visualisatie niet expliciet genoemd is.",
+      "missing_skills": [
+        "data‑visualisatie"
+      ],
+      "score_source": "model",
+      "relevant": true
     }
   }
 }
