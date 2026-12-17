@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-17T15:03:30",
+  "last_run": "2026-12-17T23:36:23",
   "slots": {
     "2026-12-12": [
       0
@@ -20,7 +20,8 @@
       0
     ],
     "2026-12-17": [
-      0
+      0,
+      1
     ]
   },
   "seen": {
@@ -252,6 +253,105 @@
         "Kubernetes",
         "AWS",
         "Portugees"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "es.indeed.com/viewjob": {
+      "first_seen": "2026-12-17",
+      "title": "Angular 17+ Developer",
+      "company": "Kairos Digital Solutions",
+      "source": "Indeed",
+      "url": "https://es.indeed.com/viewjob?from=serp&jk=b75f248ffc53251c&vjs=3",
+      "score": 90,
+      "reason": "De kandidaat heeft ruime ervaring met de vereiste stack (Angular 17+, TypeScript, RxJS, CI/CD) en past perfect bij de senior remote rol, hoewel NGRX niet expliciet in het profiel staat vermeld maar wel sterk aansluit bij de Angular-expertise.",
+      "missing_skills": [
+        "NGRX"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "linkedin.com/jobs/view/senior-frontend-engineer-angular-remote-at-quik-hire-staffing-4433352046": {
+      "first_seen": "2026-12-17",
+      "title": "Senior Frontend Engineer - Angular (Remote)",
+      "company": "Quik Hire Staffing",
+      "source": "LinkedIn",
+      "url": "https://www.linkedin.com/jobs/view/senior-frontend-engineer-angular-remote-at-quik-hire-staffing-4433352046",
+      "score": 80,
+      "reason": "De kandidaat heeft meer dan 10 jaar ervaring met Angular en TypeScript, wat ruim boven de vereiste 3 jaar ligt. Hij bezit de noodzakelijke kennis van HTML, CSS/SCSS, REST‑API’s en heeft ervaring met een design‑system en moderne frontend‑architectuur. Het enige punt waar hij mogelijk een klein gat heeft, is de specifieke ervaring met NgRx, die in de vacature benoemd wordt. De salarisverwachting van",
+      "missing_skills": [
+        "NgRx"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75281588/full-stack-net-developer-angular-of-blazor": {
+      "first_seen": "2026-12-17",
+      "title": "Full Stack .NET Developer Angular of Blazor",
+      "company": "Compusearch",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75281588/full-stack-net-developer-angular-of-blazor",
+      "score": 15,
+      "reason": "Kandidaat heeft 10+ jaar ervaring en specialiseert zich in Angular, TypeScript, Svelte en enterprise‑scalable architectuur, terwijl de vacature gericht is op een junior‑niveau full‑stack .NET ontwikkelaar met maximaal 2 jaar ervaring. De rol vereist ook kennis van Blazor en .NET, die niet expliciet aanwezig zijn in het profiel.",
+      "missing_skills": [],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.co.uk/job-listing/front-end-developer-angular-litit-jv_ic3380289_ko0,27_ke28,33.htm": {
+      "first_seen": "2026-12-17",
+      "title": "FRONT-END DEVELOPER (ANGULAR)",
+      "company": "LITIT",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.co.uk/job-listing/front-end-developer-angular-litit-JV_IC3380289_KO0,27_KE28,33.htm?jl=1010354899972",
+      "score": 25,
+      "reason": "Match in core tech (Angular, TypeScript) is good, maar het salaris is veel lager dan verwacht, de locatie is niet binnen de gewenste regio en micro‑frontend ervaring ontbreekt in de cv.",
+      "missing_skills": [
+        "micro‑frontend",
+        "remote‑friendly (Liverpool)"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/angular-front-end-developer-egov-select-jv_ic2302160_ko0,27_ke28,39.htm": {
+      "first_seen": "2026-12-17",
+      "title": "Angular Front End Developer",
+      "company": "Egov Select",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/angular-front-end-developer-egov-select-JV_IC2302160_KO0,27_KE28,39.htm?jl=1009719527834",
+      "score": 70,
+      "reason": "De kandidaat heeft ruim 10 jaar Angular-ervaring en past technisch goed bij de eisen, maar de locatie is in Limburg/Hasselt terwijl de vacature in Brussel is, en de taalvaardigheden (Nederlands, Frans, Engels) zijn niet expliciet vermeld. Het salaris is ‘competitive’ zonder concreet minimum, wat onduidelijk is voor de kandidaat die minimaal €60.000 zoekt.",
+      "missing_skills": [
+        "Nederlands",
+        "Frans",
+        "Engels fluency"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "glassdoor.com/job-listing/frontend-software-developer-sopra-steria-jv_ic2231234_ko0,12_ke13,28.htm": {
+      "first_seen": "2026-12-17",
+      "title": "Front-End Software Developer",
+      "company": "Sopra Steria",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/frontend-software-developer-sopra-steria-JV_IC2231234_KO0,12_KE13,28.htm?jl=1011234567890",
+      "score": 85,
+      "reason": "Kandidaat voldoet sterk aan de eisen (Angular, TypeScript, Agile, TDD). Een potentieel tekort is kennis van React, die in de vacature genoemd is.",
+      "missing_skills": [
+        "React"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "glassdoor.com/job-listing/angular-developer-talan-jv_ic2234567_ko0,10_ke11,24.htm": {
+      "first_seen": "2026-12-17",
+      "title": "Angular Developer",
+      "company": "Talan",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/angular-developer-talan-JV_IC2234567_KO0,10_KE11,24.htm?jl=1012345678901",
+      "score": 85,
+      "reason": "Kandidaat heeft ruime Angular-ervaring, CI/CD, en een sterke frontend-focus die goed aansluit op de vacature. Een klein risico is de onbekendheid met Docker, maar dit is een aanvullende tool. De locatie en salarisverwachting lijken haalbaar.",
+      "missing_skills": [
+        "Docker"
       ],
       "score_source": "model",
       "relevant": true
