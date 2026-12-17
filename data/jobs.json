@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-16T18:54:58",
+  "last_run": "2026-12-17T15:03:30",
   "slots": {
     "2026-12-12": [
       0
@@ -17,6 +17,9 @@
       0
     ],
     "2026-12-16": [
+      0
+    ],
+    "2026-12-17": [
       0
     ]
   },
@@ -161,6 +164,94 @@
       "reason": "Kandidaat voldoet grotendeels aan de eisen, met sterke focus op architectuur, performance en toegankelijkheid; enkel dat data‑visualisatie niet expliciet genoemd is.",
       "missing_skills": [
         "data‑visualisatie"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "be.indeed.com/viewjob": {
+      "first_seen": "2026-12-17",
+      "title": "Fullstack Developer",
+      "company": "Talan",
+      "source": "Indeed",
+      "url": "https://be.indeed.com/viewjob?from=serp&jk=150c6770ca97c97d&vjs=3",
+      "score": 15,
+      "reason": "Kandidaat mist Java-ervaring, essentieel voor deze Fullstack Java/Angular rol.",
+      "missing_skills": [
+        "Java",
+        "Back-end development"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "ch.indeed.com/viewjob": {
+      "first_seen": "2026-12-17",
+      "title": "Front-End Developer (Angular) - Home Office",
+      "company": "Cerri Project",
+      "source": "Indeed",
+      "url": "https://ch.indeed.com/viewjob?jk=14566378149a40e3",
+      "score": 70,
+      "reason": "De vacature vraagt een Angular‑ontwikkelaar met basisvaardigheden; de kandidaat heeft echter een uitgebreid senior‑profiel met veel extra expertise en verwacht een hoger salaris.",
+      "missing_skills": [
+        "geautomatiseerd testen (CI/CD)",
+        "Agile/Scrum ervaring op senior niveau",
+        "PWA / ServiceWorker implementatie"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75256760/freelance-net-angular-developer": {
+      "first_seen": "2026-12-17",
+      "title": "Freelance .NET Angular Developer",
+      "company": "Kingfisher IT",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75256760/freelance-net-angular-developer",
+      "score": 35,
+      "reason": "Kandidaat heeft sterke Angular‑vaardigheden maar vereist geen .NET‑ervaring; de vacature vraagt minimaal 5 jaar .NET‑ervaring, wat een kritische mismatch is.",
+      "missing_skills": [
+        ".NET"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/75277353/senior-java-angular-developer-european-institutions-contractor-relocation-to-brussels": {
+      "first_seen": "2026-12-17",
+      "title": "Senior Java / Angular Developer, European Institutions - Contractor - Relocation to Brussels",
+      "company": "All European Careers BENELUX",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75277353/senior-java-angular-developer-european-institutions-contractor-relocation-to-brussels",
+      "score": 30,
+      "reason": "Kandidaat mist cruciale Java-ervaring en salarisinformatie ontbreekt; al is Angular-expertise hoog.",
+      "missing_skills": [
+        "Java"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/73699393/freelance-senior-angular-developer": {
+      "first_seen": "2026-12-17",
+      "title": "Freelance Senior Angular Developer",
+      "company": "Konnekt",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/73699393/freelance-senior-angular-developer",
+      "score": 20,
+      "reason": "Salariskwalificatie en locatie zijn niet in lijn met de kandidaat; daarnaast is de rol beperkt tot Angular en biedt geen uitdaging voor de extra vaardigheden van de kandidaat.",
+      "missing_skills": [],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/angular-developer-bridge-351-jv_ko0,17_ke18,28.htm": {
+      "first_seen": "2026-12-17",
+      "title": "Angular Developer",
+      "company": "Bridge 351",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/angular-developer-bridge-351-JV_KO0,17_KE18,28.htm?jl=1010124329394",
+      "score": 70,
+      "reason": "De kandidaat heeft uitstekende Angular‑ervaring en over 10 jaar ervaring, wat meer is dan de 4‑6 jaar vereist. Echter ontbreekt kennis van Docker, Kubernetes en AWS, en hij spreekt niet Portugese. Locatieverschil kan een belemmering zijn.",
+      "missing_skills": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Portugees"
       ],
       "score_source": "model",
       "relevant": true
