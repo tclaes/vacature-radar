@@ -155,3 +155,15 @@ class Provider(ABC):
         max_tokens: int,
     ) -> str:
         """Voert één chatopdracht uit met het opgegeven model."""
+
+    def search(
+        self,
+        model: str,
+        query: str,
+        messages: list[dict[str, str]],
+        *,
+        domains: tuple[str, ...] = (),
+        max_tokens: int,
+    ) -> str:
+        """Voert één zoekopdracht uit en geeft een JSON-object met vacatures terug."""
+        return self.chat(model, messages, web_search=True, max_tokens=max_tokens)

@@ -1,4 +1,4 @@
-"""LLM-providers met gedeeld contract en fallback."""
+"""Providers met gedeeld contract en fallback."""
 
 from .base import (
     AllModelsUnavailable,
@@ -8,6 +8,7 @@ from .base import (
 )
 from .gemini import GeminiProvider
 from .groq import GroqProvider
+from .tavily import TavilyProvider
 
 __all__ = [
     "AllModelsUnavailable",
@@ -16,4 +17,5 @@ __all__ = [
     "ModelExhausted",
     "Provider",
     "ProviderError",
+    "TavilyProvider",
 ]

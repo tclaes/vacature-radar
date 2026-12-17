@@ -45,6 +45,7 @@ def test_queries_only_for_enabled_platforms(tmp_path):
     assert queries
     assert all("linkedin.com" not in query.text for query in queries)
     assert {query.platform for query in queries} == {"Indeed", "VDAB", "Glassdoor"}
+    assert all(query.domain for query in queries)
 
 
 def test_queries_rotate_by_slot():
@@ -107,7 +108,7 @@ def test_pause_between_queries(monkeypatch):
     monkeypatch.setattr("agent.discovery.time.sleep", lambda seconds: waits.append(seconds))
 
     class Client:
-        def chat_with_fallback(self, *args, **kwargs):
+        def search_with_fallback(self, *args, **kwargs):
             return '{"jobs":[]}', "fake-model"
 
     queries = [Query("Indeed", f"q{index}") for index in range(4)]
@@ -140,3 +141,27 @@ def test_search_terms_follow_config():
     queries = build_queries(config, profile, slot_id=0, today=TODAY)
     enabled = sum(1 for platform in config.platforms if platform.enabled)
     assert len(queries) == enabled * config.settings.searches_per_run
+
+
+def test_search_jobs_passes_query_and_domain_to_client():
+    from agent.discovery import Query, search_jobs
+
+    class Client:
+        def __init__(self):
+            self.calls = []
+
+        def search_with_fallback(self, messages, query, domains=(), max_tokens=3000):
+            self.calls.append((query, domains))
+            return '{"jobs":[]}', "fake-model"
+
+    config, _profile = load()
+    client = Client()
+    search_jobs(
+        client,
+        Query("LinkedIn", "site:linkedin.com/jobs Python developer", "linkedin.com/jobs"),
+        config,
+        TODAY,
+    )
+    assert client.calls == [
+        ("site:linkedin.com/jobs Python developer", ("linkedin.com/jobs",))
+    ]

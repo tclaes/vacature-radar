@@ -1,16 +1,17 @@
-"""Fallback-client over geordende LLM-providers."""
+"""Fallback-client over geordende providers."""
 
 from __future__ import annotations
 
 import os
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
-from .config import Config, ProviderConfig
-from .providers import GeminiProvider, GroqProvider, Provider, ProviderError
+from .config import PROVIDER_KEY_ENV, Config
+from .providers import GeminiProvider, GroqProvider, Provider, ProviderError, TavilyProvider
 from .providers.base import AllModelsUnavailable
 
 PROVIDER_CLASSES = {
     "groq": GroqProvider,
+    "tavily": TavilyProvider,
     "gemini": GeminiProvider,
 }
 
@@ -48,8 +49,19 @@ class FallbackClient:
                 raise ProviderError(f"Onbekende provider: {item.name}")
             providers.append(provider_cls(key, item, config.settings, session=session))
         if not providers:
-            names = ", ".join(expected) or "GROQ_API_KEY, GEMINI_API_KEY"
+            names = ", ".join(expected) or ", ".join(PROVIDER_KEY_ENV.values())
             raise ProviderError(f"Geen API-sleutel ingesteld; verwachte omgevingsvariabelen: {names}")
+        if not any(provider.provider.search_models for provider in providers):
+            search_envs = [
+                item.key_env
+                for item in config.providers
+                if item.enabled and item.search_models
+            ]
+            names = ", ".join(search_envs) or "GROQ_API_KEY, TAVILY_API_KEY"
+            raise ProviderError(
+                "Geen zoekprovider met API-sleutel; stel een van deze omgevingsvariabelen in: "
+                f"{names}"
+            )
         return cls(config, providers)
 
     def available_models(self) -> dict[str, set[str] | None]:
@@ -65,13 +77,8 @@ class FallbackClient:
                 results[provider.name] = None
         return results
 
-    def chat_with_fallback(
-        self,
-        messages: list[dict[str, str]],
-        *,
-        kind: str = "text",
-        web_search: bool = False,
-        max_tokens: int = 3000,
+    def _try_providers(
+        self, kind: str, attempt: Callable[[Provider, str], str]
     ) -> tuple[str, str]:
         last_error: ProviderError | None = None
         for provider in self.providers:
@@ -84,12 +91,7 @@ class FallbackClient:
                 continue
             for model in models:
                 try:
-                    return (
-                        provider.chat(
-                            model, messages, web_search=web_search, max_tokens=max_tokens
-                        ),
-                        model,
-                    )
+                    return attempt(provider, model), model
                 except ProviderError as exc:
                     last_error = exc
                     print(f"Waarschuwing: {exc}")
@@ -97,4 +99,34 @@ class FallbackClient:
                 self.skipped.add(skip_key)
         raise AllModelsUnavailable(
             f"Geen model beschikbaar voor {kind}: {last_error or 'geen modellen'}"
+        )
+
+    def search_with_fallback(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        query: str,
+        domains: tuple[str, ...] = (),
+        max_tokens: int = 3000,
+    ) -> tuple[str, str]:
+        return self._try_providers(
+            "search",
+            lambda provider, model: provider.search(
+                model, query, messages, domains=domains, max_tokens=max_tokens
+            ),
+        )
+
+    def chat_with_fallback(
+        self,
+        messages: list[dict[str, str]],
+        *,
+        kind: str = "text",
+        web_search: bool = False,
+        max_tokens: int = 3000,
+    ) -> tuple[str, str]:
+        return self._try_providers(
+            kind,
+            lambda provider, model: provider.chat(
+                model, messages, web_search=web_search, max_tokens=max_tokens
+            ),
         )

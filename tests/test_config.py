@@ -13,9 +13,14 @@ def test_load_valid_config():
     assert [p.name for p in config.platforms] == ["Indeed", "LinkedIn", "VDAB", "Glassdoor"]
     assert len(config.settings.slots) == 4
     assert config.settings.score_threshold == 60
-    assert [p.name for p in config.providers] == ["groq", "gemini"]
+    assert [p.name for p in config.providers] == ["groq", "tavily", "gemini"]
     assert config.providers[0].search_models[0].startswith("openai/gpt-oss")
-    assert config.providers[1].key_env == "GEMINI_API_KEY"
+    assert config.providers[1].key_env == "TAVILY_API_KEY"
+    assert config.providers[1].search_models == ("basic",)
+    assert config.providers[1].text_models == ()
+    assert config.providers[2].key_env == "GEMINI_API_KEY"
+    assert config.providers[2].search_models == ()
+    assert config.providers[2].text_models
 
 
 def test_missing_config_names_file(tmp_path):
@@ -95,6 +100,37 @@ def test_duplicate_provider_name_is_rejected(tmp_path):
         load_config(path)
 
 
+def test_provider_with_both_empty_model_lists_is_rejected(tmp_path):
+    data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data["providers"][1]["search_models"] = []
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ConfigError, match="niet beide leeg"):
+        load_config(path)
+
+
+def test_tavily_with_text_models_is_rejected(tmp_path):
+    data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data["providers"][1]["text_models"] = ["basic"]
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ConfigError, match="text_models"):
+        load_config(path)
+
+
+def test_at_least_one_search_provider_is_required(tmp_path):
+    data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data["providers"] = [
+        item for item in data["providers"] if item["name"] != "tavily"
+    ]
+    for item in data["providers"]:
+        item["search_models"] = []
+    path = tmp_path / "config.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ConfigError, match="search_models"):
+        load_config(path)
+
+
 def test_disabled_and_duplicate_unknown_provider_order_is_preserved(tmp_path):
     data = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     data["providers"] = list(reversed(data["providers"]))
@@ -102,5 +138,5 @@ def test_disabled_and_duplicate_unknown_provider_order_is_preserved(tmp_path):
     path = tmp_path / "config.json"
     path.write_text(json.dumps(data), encoding="utf-8")
     config = load_config(path)
-    assert [p.name for p in config.providers] == ["gemini", "groq"]
+    assert [p.name for p in config.providers] == ["gemini", "tavily", "groq"]
     assert config.providers[0].enabled is False
