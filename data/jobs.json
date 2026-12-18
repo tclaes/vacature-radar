@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-18T19:44:53",
+  "last_run": "2026-12-18T23:39:21",
   "slots": {
     "2026-12-12": [
       0
@@ -25,7 +25,8 @@
     ],
     "2026-12-18": [
       0,
-      1
+      1,
+      2
     ]
   },
   "seen": {
@@ -420,6 +421,37 @@
         "Vue",
         "headless CMS"
       ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "emplois.be.indeed.com/viewjob": {
+      "first_seen": "2026-12-18",
+      "title": "Belgium: Telecom UX/UI Expert (REF18)",
+      "company": "Telenet (client)",
+      "source": "Indeed",
+      "url": "https://emplois.be.indeed.com/viewjob?from=serp&jk=b5ad793d8cea0b63&vjs=3",
+      "score": 30,
+      "reason": "De vacature richt zich voornamelijk op UX/UI‑design en het leiden van gebruikersonderzoek, terwijl de kandidaat vooral een technisch frontend‑architect met sterke ervaring in Angular, TypeScript, Svelte en webperformance is. Er is geen duidelijke overlap met de gevraagde design‑specifieke en onderzoeks‑vaardigheden.",
+      "missing_skills": [
+        "Angular",
+        "TypeScript",
+        "Svelte",
+        "Web performance optimisation",
+        "Accessibility implementation (WCAG)",
+        "UX research methods"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "be.linkedin.com/jobs/view/staff-engineer-fe-account-experience-at-jobgether-4426823028": {
+      "first_seen": "2026-12-18",
+      "title": "Staff Engineer, FE - Account Experience",
+      "company": "Jobgether Belgium",
+      "source": "LinkedIn",
+      "url": "https://be.linkedin.com/jobs/view/staff-engineer-fe-account-experience-at-jobgether-4426823028",
+      "score": 85,
+      "reason": "De kandidaat heeft uitgebreide ervaring in front‑end architectuur, design systems en performance, en past goed bij de eisen van een Staff Engineer voor een multi‑product platform.",
+      "missing_skills": [],
       "score_source": "model",
       "relevant": true
     }
