@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-18T23:39:21",
+  "last_run": "2026-12-19T14:04:37",
   "slots": {
     "2026-12-12": [
       0
@@ -27,6 +27,9 @@
       0,
       1,
       2
+    ],
+    "2026-12-19": [
+      0
     ]
   },
   "seen": {
@@ -454,6 +457,69 @@
       "missing_skills": [],
       "score_source": "model",
       "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75286774/frontend-developer": {
+      "first_seen": "2026-12-19",
+      "title": "Frontend Developer",
+      "company": "Autonomous",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75286774/frontend-developer",
+      "score": 60,
+      "reason": "Kandidaat heeft uitgebreide ervaring en vaardigheden op het gebied van Angular en TypeScript, maar de vacature vraagt specifiek om kennis van React of Vue, wat ontbreekt.",
+      "missing_skills": [
+        "React",
+        "Vue"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "glassdoor.com/job-listing/senior-software-engineer-node-js-cuez-jv_ic2296435_ko0,32_ke33,37.htm": {
+      "first_seen": "2026-12-19",
+      "title": "Senior Software Engineer (Node.js)",
+      "company": "Cuez",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/senior-software-engineer-node-js-cuez-JV_IC2296435_KO0,32_KE33,37.htm?jl=1010239262375",
+      "score": 55,
+      "reason": "De kandidaat heeft uitstekende front‑end en TypeScript‑vaardigheden, maar de vacature vereist diepgaande Node.js‑en backend‑kennis die niet expliciet in het profiel vermeld wordt.",
+      "missing_skills": [
+        "Node.js core",
+        "backend architecture",
+        "database management",
+        "microservices",
+        "API gateway"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/back-end-developer-with-eleven-jv_ic2347900_ko0,18_ke19,30.htm": {
+      "first_seen": "2026-12-19",
+      "title": "Back-End Developer",
+      "company": "With Eleven",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/back-end-developer-with-eleven-JV_IC2347900_KO0,18_KE19,30.htm?jl=1010222020537",
+      "score": 10,
+      "reason": "De kandidaat heeft geen ervaring met back‑end technologieën zoals Node.js of NestJS, en de vacature vraagt specifiek om back‑end kennis.",
+      "missing_skills": [
+        "Node.js",
+        "NestJS",
+        "backend development"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/senior-front-end-engineer-vue-bakeronline-jv_ic2347900_ko0,29_ke30,41.htm": {
+      "first_seen": "2026-12-19",
+      "title": "Senior front‑end engineer (Vue)",
+      "company": "Bakeronline",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/senior-front-end-engineer-vue-bakeronline-JV_IC2347900_KO0,29_KE30,41.htm?jl=1006323013347",
+      "score": 30,
+      "reason": "De kandidaat heeft sterke ervaring met Angular, Svelte en TypeScript, maar ontbreekt er expertise in Vue.js, hetgeen cruciaal is voor de vacature.",
+      "missing_skills": [
+        "Vue.js"
+      ],
+      "score_source": "model",
+      "relevant": false
     }
   }
 }
