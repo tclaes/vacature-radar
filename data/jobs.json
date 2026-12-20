@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-20T19:17:27",
+  "last_run": "2026-12-20T23:27:51",
   "slots": {
     "2026-12-12": [
       0
@@ -35,7 +35,8 @@
     ],
     "2026-12-20": [
       0,
-      1
+      1,
+      2
     ]
   },
   "seen": {
@@ -657,6 +658,18 @@
         "C#",
         "Java"
       ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "lnkd.in/gcezwscb": {
+      "first_seen": "2026-12-20",
+      "title": "Lead Angular Developer",
+      "company": "Charlotte Andries (Kwery Recruitment)",
+      "source": "LinkedIn",
+      "url": "https://lnkd.in/gCEzWsCB",
+      "score": 98,
+      "reason": "De kandidaat heeft 10+ jaar ervaring, is een expert in Angular en TypeScript, heeft ervaring met leiderschap (architectuur) en bevindt zich in de juiste regio (Hasselt). Sluit naadloos aan bij de vacature.",
+      "missing_skills": [],
       "score_source": "model",
       "relevant": true
     }
