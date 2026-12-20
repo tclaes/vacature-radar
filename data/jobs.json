@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-20T14:26:04",
+  "last_run": "2026-12-20T19:17:27",
   "slots": {
     "2026-12-12": [
       0
@@ -34,7 +34,8 @@
       2
     ],
     "2026-12-20": [
-      0
+      0,
+      1
     ]
   },
   "seen": {
@@ -623,6 +624,39 @@
       "score": 92,
       "reason": "De kandidaat heeft 10+ jaar ervaring als Senior Front-End Developer en sterke expertise in Angular, precies wat de vacature vraagt voor een nieuw product. De locatie Brussel sluit aan bij de wens voor hybride/remote werken vanuit Limburg.",
       "missing_skills": [],
+      "score_source": "model",
+      "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75112250/full-stack-developer-net-angular": {
+      "first_seen": "2026-12-20",
+      "title": "Full stack Developer (.NET/Angular)",
+      "company": "CLOVR",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75112250/full-stack-developer-net-angular",
+      "score": 65,
+      "reason": "De kandidaat is een senior front-end specialist met sterke Angular-ervaring en past goed op het front-end gedeelte. Echter, de vacature vraagt ook om .NET (C#, ASP.NET, Entity Framework), wat niet in het profiel van de kandidaat staat.",
+      "missing_skills": [
+        ".NET",
+        "C#",
+        "ASP.NET",
+        "Entity Framework"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75012345": {
+      "first_seen": "2026-12-20",
+      "title": ".NET developer/Angular",
+      "company": "vind!",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75012345",
+      "score": 60,
+      "reason": "De kandidaat heeft ruime ervaring met Angular, HTML, CSS en JavaScript, maar de vacature vraagt nadrukkelijk om een full-stack profiel met C#/.NET en Java, terwijl de kandidaat primair een front-end specialist is.",
+      "missing_skills": [
+        ".NET",
+        "C#",
+        "Java"
+      ],
       "score_source": "model",
       "relevant": true
     }
