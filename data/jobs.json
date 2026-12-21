@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-20T23:27:51",
+  "last_run": "2026-12-21T17:52:47",
   "slots": {
     "2026-12-12": [
       0
@@ -37,6 +37,9 @@
       0,
       1,
       2
+    ],
+    "2026-12-21": [
+      0
     ]
   },
   "seen": {
@@ -672,6 +675,64 @@
       "missing_skills": [],
       "score_source": "model",
       "relevant": true
+    },
+    "jobleads.com/be/job/brussels-front-end-architect-on-site-client-projects--brussel--a1b2c3d4e5f6": {
+      "first_seen": "2026-12-21",
+      "title": "Brussels Front-End Architect — On-Site & Client Projects",
+      "company": "European Dynamics",
+      "source": "LinkedIn",
+      "url": "https://www.jobleads.com/be/job/brussels-front-end-architect-on-site-client-projects--brussel--a1b2c3d4e5f6",
+      "score": 30,
+      "reason": "Candidate heeft uitstekende ervaring met Angular en Svelte, maar de vacature vereist React‑expertise en een focus op React‑specifieke design systems, wat niet in het profiel voorkomt. Bovendien is de gewenste werkplek in Brussel, terwijl de kandidaat zich bevindt in Limburg/Hasselt met voorkeur voor hybride of remote werken. Hierdoor past de vacature slechts gedeeltelijk.",
+      "missing_skills": [
+        "React"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "jobleads.com/be/job/senior-front-end-ui-architect-design-build-vue-typescript--zwijnaarde--f7g8h9i0j1k2": {
+      "first_seen": "2026-12-21",
+      "title": "Senior Front-End UI Architect — Design & Build in Vue/TypeScript",
+      "company": "CollectOnline NV",
+      "source": "LinkedIn",
+      "url": "https://www.jobleads.com/be/job/senior-front-end-ui-architect-design-build-vue-typescript--zwijnaarde--f7g8h9i0j1k2",
+      "score": 65,
+      "reason": "Sterk in TypeScript en design systems, maar geen ervaring met Vue.js, een cruciaal onderdeel van de rol.",
+      "missing_skills": [
+        "Vue.js"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "fr.glassdoor.be/job-listing/front-end-developer-clovr-jv_ic2328248_ko0,19_ke20,25.htm": {
+      "first_seen": "2026-12-21",
+      "title": "Front-end Developer",
+      "company": "Clovr",
+      "source": "Glassdoor",
+      "url": "https://fr.glassdoor.be/job-listing/front-end-developer-clovr-JV_IC2328248_KO0,19_KE20,25.htm?jl=1010313993136",
+      "score": 70,
+      "reason": "De kandidaat beheerst Angular en Svelte, maar heeft geen ervaring met Vue.js of React, die in de vacature expliciet worden genoemd. De overige vereisten (performance, Agile, code reviews, hybride/remote) sluiten goed aan.",
+      "missing_skills": [
+        "Vue.js",
+        "React"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "fr.glassdoor.be/job-listing/lead-front-end-developer-clovr-jv_ic2330230_ko0,24_ke25,30.htm": {
+      "first_seen": "2026-12-21",
+      "title": "Lead Front-End Developer",
+      "company": "Clovr",
+      "source": "Glassdoor",
+      "url": "https://fr.glassdoor.be/job-listing/lead-front-end-developer-clovr-JV_IC2330230_KO0,24_KE25,30.htm?jl=1010314418356",
+      "score": 35,
+      "reason": "Kandidaat mist essentiële stack‑skills (Vue.js, TailwindCSS) die voor de vacature cruciaal zijn, ondanks sterke ervaring met Angular en TypeScript.",
+      "missing_skills": [
+        "Vue.js",
+        "TailwindCSS"
+      ],
+      "score_source": "model",
+      "relevant": false
     }
   }
 }
