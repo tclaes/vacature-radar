@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-22T15:51:16",
+  "last_run": "2026-12-22T21:26:41",
   "slots": {
     "2026-12-12": [
       0
@@ -42,7 +42,8 @@
       0
     ],
     "2026-12-22": [
-      0
+      0,
+      1
     ]
   },
   "seen": {
@@ -857,6 +858,52 @@
         "NX",
         "OpenID Connect",
         "OAuth2"
+      ],
+      "score_source": "model",
+      "relevant": true
+    },
+    "vdab.be/vindeenjob/vacatures/75255794/ervaren-net-developer-c-angular": {
+      "first_seen": "2026-12-22",
+      "title": "Ervaren .NET Developer C#/Angular",
+      "company": "vind!",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75255794/ervaren-net-developer-c-angular",
+      "score": 50,
+      "reason": "De kandidaat is een sterke frontend-specialist met veel Angular-ervaring, maar de vacature vereist ook gedegen backend-ervaring met C# en .NET waar de kandidaat geen melding van maakt.",
+      "missing_skills": [
+        ".NET",
+        "C#",
+        "SQL Server",
+        "Entity Framework",
+        "microservices"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/75256764/senior-full-stack-developer-net-angular": {
+      "first_seen": "2026-12-22",
+      "title": "Senior Full‑Stack Developer (.NET / Angular)",
+      "company": "Kingfisher IT",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75256764/senior-full-stack-developer-net-angular",
+      "score": 20,
+      "reason": "De kandidaat heeft geen kennis van .NET, wat essentieel is voor deze rol.",
+      "missing_skills": [
+        ".NET"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "glassdoor.com/job-listing/senior-angular-developer-inetum-jv_ic3192045_ko0,24_ke25,31.htm": {
+      "first_seen": "2026-12-22",
+      "title": "Senior Angular Frontend Developer",
+      "company": "Inetum",
+      "source": "Glassdoor",
+      "url": "https://www.glassdoor.com/job-listing/senior-angular-developer-inetum-JV_IC3192045_KO0,24_KE25,31.htm?jl=1010260357845",
+      "score": 90,
+      "reason": "Kandidaat heeft meer dan 5 jaar Angular‑ervaring, sterke TypeScript‑kennis, REST‑API integratie, CI/CD en werkt in remote/hybrid settings, precies wat de vacature vraagt. Er is geen expliciete vermelding van Docker, daarom een klein puntverlies.",
+      "missing_skills": [
+        "Docker"
       ],
       "score_source": "model",
       "relevant": true
