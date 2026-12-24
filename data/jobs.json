@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-24T15:39:58",
+  "last_run": "2026-12-24T21:16:55",
   "slots": {
     "2026-12-14": [
       0,
@@ -43,7 +43,8 @@
       1
     ],
     "2026-12-24": [
-      0
+      0,
+      1
     ]
   },
   "seen": {
@@ -934,6 +935,40 @@
       "missing_skills": [
         "React",
         "Figma"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/75310978/medior-web-application-developer": {
+      "first_seen": "2026-12-24",
+      "title": "Medior Web Application Developer",
+      "company": "Solidaris Nationaal Verbond",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75310978/medior-web-application-developer",
+      "score": 20,
+      "reason": "Kandidaat heeft overgekwalificeerd Angular‑specialisme zonder .NET‑ervaring, terwijl de vacature een medior .NET/Angular profiel vereist; tevens wijkt de salaris- en locatie‑verwachting sterk af.",
+      "missing_skills": [
+        ".NET",
+        "C#",
+        "Entity Framework",
+        "ASP.NET",
+        "Azure",
+        "SQL Server"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/75122064/full-stack-developer-brussel": {
+      "first_seen": "2026-12-24",
+      "title": "Full Stack Developer - Brussel",
+      "company": "IT-Planet",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75122064/full-stack-developer-brussel",
+      "score": 55,
+      "reason": "Kandidaat heeft sterke Angular‑ en frontend‑vaardigheden, maar mist expliciete Java/Spring‑Boot kennis die essentieel is voor de full‑stack rol. De ervaring met backend‑technologieën (Node) kan deels compenseren, maar de nadruk op Java maakt de match beperkt.",
+      "missing_skills": [
+        "Java",
+        "Spring Boot"
       ],
       "score_source": "model",
       "relevant": false
