@@ -1,11 +1,7 @@
 {
   "version": 1,
-  "last_run": "2026-12-23T21:16:57",
+  "last_run": "2026-12-24T15:39:58",
   "slots": {
-    "2026-12-13": [
-      0,
-      3
-    ],
     "2026-12-14": [
       0,
       3
@@ -45,6 +41,9 @@
     "2026-12-23": [
       0,
       1
+    ],
+    "2026-12-24": [
+      0
     ]
   },
   "seen": {
@@ -920,6 +919,21 @@
       "missing_skills": [
         "React",
         "Next.js"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vdab.be/vindeenjob/vacatures/75321609/it-frontend-developer-ux-ui-focus-onmiddellijk-vast": {
+      "first_seen": "2026-12-24",
+      "title": "IT – Frontend Developer (UX/UI-focus)",
+      "company": "Waer Waters",
+      "source": "VDAB",
+      "url": "https://www.vdab.be/vindeenjob/vacatures/75321609/it-frontend-developer-ux-ui-focus-onmiddellijk-vast",
+      "score": 30,
+      "reason": "De kandidaat heeft uitgebreide ervaring in Angular, Svelte en TypeScript, maar de vacature vereist React en Figma‑vaardigheden, wat niet in het profiel voorkomt. Daarnaast wordt er voor UX/UI‑design gevraagd, waar de kandidaat voornamelijk focus op frontend-architectuur heeft, niet specifiek op design‑tools.",
+      "missing_skills": [
+        "React",
+        "Figma"
       ],
       "score_source": "model",
       "relevant": false
