@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_run": "2026-12-25T15:41:43",
+  "last_run": "2026-12-25T21:18:22",
   "slots": {
     "2026-12-15": [
       0
@@ -43,7 +43,8 @@
       1
     ],
     "2026-12-25": [
-      0
+      0,
+      1
     ]
   },
   "seen": {
@@ -1004,6 +1005,23 @@
       "missing_skills": [],
       "score_source": "model",
       "relevant": true
+    },
+    "emplois.be.indeed.com/q-remote-react-developer-emplois.html": {
+      "first_seen": "2026-12-25",
+      "title": "Remote React Developer",
+      "company": "DeeCide s.a.",
+      "source": "Indeed",
+      "url": "https://emplois.be.indeed.com/q-remote-react-developer-emplois.html",
+      "score": 50,
+      "reason": "De kandidaat heeft uitgebreide front‑end ervaring en kan over het algemeen overzetten naar React, maar ontbreekt de specifieke React‑technologieën (zoals JSX, React‑ecosysteem, state‑management) die voor deze functie essentieel zijn.",
+      "missing_skills": [
+        "React",
+        "Redux",
+        "JSX",
+        "React hooks"
+      ],
+      "score_source": "model",
+      "relevant": false
     }
   }
 }
