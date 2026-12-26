@@ -1,10 +1,7 @@
 {
   "version": 1,
-  "last_run": "2026-12-25T21:18:22",
+  "last_run": "2026-12-26T14:53:29",
   "slots": {
-    "2026-12-15": [
-      0
-    ],
     "2026-12-16": [
       0
     ],
@@ -45,92 +42,12 @@
     "2026-12-25": [
       0,
       1
+    ],
+    "2026-12-26": [
+      0
     ]
   },
   "seen": {
-    "nl.indeed.com/viewjob": {
-      "first_seen": "2026-12-15",
-      "title": "Medior Frontend Developer",
-      "company": "Encore Digital Agency",
-      "source": "Indeed",
-      "url": "https://nl.indeed.com/viewjob?from=serp&jk=203208724d9412ba&vjs=3",
-      "score": 12,
-      "reason": "Trefwoordscore: 4/32 vaardigheden gevonden",
-      "missing_skills": [
-        "Svelte",
-        "JavaScript",
-        "RxJS",
-        "CSS",
-        "SCSS",
-        "front-end",
-        "design system",
-        "applicatiearchitectuur",
-        "component-architectuur",
-        "WCAG",
-        "toegankelijkheid",
-        "accessibility",
-        "responsive design",
-        "web performance",
-        "PWA",
-        "ServiceWorker",
-        "IndexedDB",
-        "REST API",
-        "SQL",
-        "Drupal",
-        "Node",
-        "CI/CD",
-        "geautomatiseerd testen",
-        "Agile",
-        "Scrum",
-        "UI/UX",
-        "Anthropic Claude API",
-        "AI-assisted development"
-      ],
-      "score_source": "keyword-only",
-      "relevant": false
-    },
-    "be.linkedin.com/jobs/view/full-stack-developer-angular-go-at-relyzit-4399215524": {
-      "first_seen": "2026-12-15",
-      "title": "Full Stack Developer (Angular / Go)",
-      "company": "RELYzIT",
-      "source": "LinkedIn",
-      "url": "https://be.linkedin.com/jobs/view/full-stack-developer-angular-go-at-relyzit-4399215524",
-      "score": 9,
-      "reason": "Trefwoordscore: 3/32 vaardigheden gevonden",
-      "missing_skills": [
-        "Svelte",
-        "JavaScript",
-        "RxJS",
-        "HTML",
-        "CSS",
-        "SCSS",
-        "frontend",
-        "front-end",
-        "design system",
-        "applicatiearchitectuur",
-        "component-architectuur",
-        "WCAG",
-        "toegankelijkheid",
-        "accessibility",
-        "responsive design",
-        "web performance",
-        "PWA",
-        "ServiceWorker",
-        "IndexedDB",
-        "REST API",
-        "Drupal",
-        "Node",
-        "CI/CD",
-        "geautomatiseerd testen",
-        "Agile",
-        "Scrum",
-        "UI/UX",
-        "Anthropic Claude API",
-        "AI-assisted development"
-      ],
-      "score_source": "keyword-only",
-      "relevant": false
-    },
     "glassdoor.com/job-listing/jv": {
       "first_seen": "2026-12-16",
       "title": "Frontend Architect",
@@ -1022,6 +939,34 @@
       ],
       "score_source": "model",
       "relevant": false
+    },
+    "uk.indeed.com/viewjob": {
+      "first_seen": "2026-12-26",
+      "title": "Principal FrontEnd Engineer (Remote, EMEA)",
+      "company": "Hostaway",
+      "source": "Indeed",
+      "url": "https://uk.indeed.com/viewjob?jk=5a0dee4d97e88f62",
+      "score": 20,
+      "reason": "Geen ervaring met React, de belangrijkste technologie voor de functie.",
+      "missing_skills": [
+        "React"
+      ],
+      "score_source": "model",
+      "relevant": false
+    },
+    "vetworks.be/en/careers/front-end-svelte": {
+      "first_seen": "2026-12-26",
+      "title": "Senior Svelte Front-end Developer – VETCloud",
+      "company": "VETWorks",
+      "source": "Glassdoor",
+      "url": "https://vetworks.be/en/careers/front-end-svelte",
+      "score": 85,
+      "reason": "Kandidaat voldoet aan de meeste vereisten, waaronder jarenlange ervaring en sterke Svelte‑kennis. De onbekende salarisaanbieding en het ontbreken van expliciete .NET‑integratie-ervaring maken een kleine onzekerheid.",
+      "missing_skills": [
+        ".NET integration"
+      ],
+      "score_source": "model",
+      "relevant": true
     }
   }
 }
